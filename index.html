@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainer Video Prompts — Vortex AI Garage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Caveat:wght@400;700&family=Special+Elite&family=Bebas+Neue&family=Playfair+Display:wght@700&family=Oswald:wght@600&family=Nunito:wght@800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a working garage — practical, confident, a little playful.
+IDEA: a tool wall in a creator's workshop; each video style is a tool hanging on a pegboard.
+PICTURE: live animated samples on hanging tags; a work-order drawer builds the prompt.
+COLOUR and TYPE: brushed steel, pegboard, Cash App green; Archivo Black label tape, JetBrains Mono tags.
+LAYOUT: header, hero with steps, hazard stripe, tool wall grid, drawer modal.
+*/
+:root{color-scheme:dark;--steel:#17191C;--peg:#22262B;--card:#2A2F35;--edge:#3D444C;--line:#2C3137;--ink:#E9E7E1;--muted:#A9B0B8;--dim:#8D949C;--yellow:#00D632;--yellow2:#5CF28A}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--steel);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--yellow)}a:hover{color:var(--yellow2)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.steel{background-color:var(--steel);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px)}
+.peg{background-color:var(--peg);background-image:radial-gradient(circle,#0E1013 3px,transparent 3.6px);background-size:34px 34px;background-position:17px 17px}
+.hazard{height:14px;background-image:repeating-linear-gradient(-45deg,var(--yellow) 0 18px,var(--steel) 18px 36px)}
+.tape{display:inline-block;background:#0B0B0C;color:#F2F2EE;box-shadow:0 3px 0 rgba(0,0,0,.45);font-family:'Archivo Black',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em;font-size:15px}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--yellow);display:grid;place-items:center}
+.btn-ghost{font-size:14px;letter-spacing:.08em;text-decoration:none;padding:12px 16px;border:1px solid var(--yellow);border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:clamp(40px,6vw,72px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-l{flex:1 1 520px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.hero h1{margin:0;font-size:clamp(34px,5vw,64px);line-height:1;padding:14px 22px}
+.hero p{margin:8px 0 0;font-size:18px;max-width:560px;color:#C9CDD2}
+.steps{flex:1 1 340px;display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.step{display:flex;gap:14px;align-items:flex-start;background:#1B1E22;border:1px solid #343A41;border-radius:10px;padding:16px 18px}
+.num{font-weight:700;color:var(--steel);background:var(--yellow);border-radius:4px;padding:4px 8px;font-size:14px}
+.step b{display:block;font-size:17px}.step span.d{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.wall{padding:56px max(5vw,16px) 80px}
+.wall-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:28px}
+.wall-head h2{margin:0;font-family:'Archivo Black',sans-serif;font-size:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,212px),1fr));gap:40px 24px}
+.tag{position:relative;padding-top:22px}
+.tag:before{content:"";position:absolute;top:0;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:4px solid #8D949C;background:var(--peg)}
+.tag .body{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:14px;box-shadow:0 14px 28px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px;height:100%;transition:transform .25s ease}
+.tag:hover .body{transform:rotate(-0.6deg) translateY(-3px)}
+.tag canvas{width:100%;aspect-ratio:16/9;border-radius:6px;display:block;background:#0c0e11}
+.tag .name{align-self:flex-start;font-size:13px;padding:6px 10px}
+.tag p{margin:0;font-size:15px;color:#C3C8CE;flex:1}
+.tag .meta{font-size:13px;color:var(--dim)}
+.go{font-weight:700;font-size:14px;text-decoration:none;background:var(--yellow);color:var(--steel);border:0;border-radius:6px;padding:12px 14px;min-height:44px;cursor:pointer;text-align:center;font-family:'JetBrains Mono',monospace}
+.go:hover{background:var(--yellow2)}
+footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+/* drawer */
+.backdrop{position:fixed;inset:0;background:rgba(5,6,8,.72);display:none;z-index:50;overflow-y:auto;padding:28px 16px}
+.backdrop.open{display:block}
+.drawer{max-width:1080px;margin:0 auto;background:#1E2226;border:1px solid var(--edge);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+.drawer .handle{height:16px;background:linear-gradient(#3A4148,#2A2F35);border-bottom:1px solid #111}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dhead h2{margin:0;font-size:clamp(22px,3vw,30px);padding:8px 14px}
+.dhead .sub{color:var(--muted);font-size:14px;flex:1 1 220px}
+.x{margin-left:auto;width:44px;height:44px;border-radius:8px;border:1px solid var(--edge);background:#2A2F35;color:var(--ink);cursor:pointer;font-size:20px}
+.dbody{display:flex;flex-wrap:wrap;gap:28px;padding:24px}
+.dprev{flex:1 1 460px;display:flex;flex-direction:column;gap:12px}
+.dprev canvas{width:100%;aspect-ratio:16/9;border-radius:8px;background:#0c0e11;border:1px solid var(--edge)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--dim);font-size:13px}
+.small-btn{background:#2A2F35;color:var(--ink);border:1px solid var(--edge);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:13px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.facts h3{margin:0 0 4px;font-size:13px;color:var(--yellow);letter-spacing:.12em;font-family:'JetBrains Mono',monospace;font-weight:700}
+.facts p{margin:0;font-size:15px;color:#C9CDD2}
+.note{border:1px dashed #5B6670;border-radius:8px;padding:12px 14px;font-size:14px;color:#C9CDD2}
+.order{flex:1 1 360px;background:#F3EFE3;color:#1d1d1d;border-radius:8px;padding:20px 20px 22px;box-shadow:inset 0 0 0 1px #d9d2bf;font-family:Archivo,sans-serif;align-self:flex-start}
+.order h3{margin:0 0 2px;font-family:'Archivo Black',sans-serif;font-size:20px;letter-spacing:.04em}
+.order .wo{font-family:'JetBrains Mono',monospace;font-size:12px;color:#6a6458;margin-bottom:14px}
+.field{border-top:1px dashed #bdb5a0;padding:12px 0}
+.field>.lab{font-weight:700;font-size:15px;margin-bottom:8px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1.5px solid #1d1d1d;background:transparent;color:#1d1d1d;border-radius:6px;padding:9px 12px;min-height:44px;cursor:pointer;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:#1d1d1d;color:#F5C518}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer;padding:6px 0;min-height:44px}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:#1d1d1d;flex:none}
+.chk small{display:block;color:#5d574b;font-size:13px}
+.order input[type=text],.order textarea{width:100%;font:16px Archivo,sans-serif;border:1.5px solid #1d1d1d;border-radius:6px;padding:10px 12px;background:#fffdf6;color:#1d1d1d}
+.order textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.chips span{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid #1d1d1d;border-radius:999px;padding:4px 9px}
+.copy{width:100%;font-family:'Archivo Black',sans-serif;letter-spacing:.06em;font-size:17px;border:0;border-radius:8px;padding:15px;background:#1d1d1d;color:#00D632;cursor:pointer;min-height:52px}
+.copy:hover{background:#000}
+.hint{font-size:13px;color:#5d574b;margin-top:10px}
+.manual{display:none;margin-top:10px}
+.manual.show{display:block}
+.manual textarea{min-height:160px;font:12px 'JetBrains Mono',monospace}
+.dnav{display:flex;justify-content:space-between;gap:12px;padding:0 24px 22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--yellow);color:var(--steel);font-weight:700;padding:12px 18px;border-radius:8px;display:none;z-index:60}
+@media (max-width:600px){.backdrop{padding:0}.drawer{border-radius:0;min-height:100%}.dbody{padding:16px}.dhead{padding:16px}}
+@media (prefers-reduced-motion:reduce){.tag .body{transition:none}}
+.ad-slot{display:none;max-width:970px;margin:20px auto;padding:0 16px;text-align:center}
+.ad-slot.on{display:block}
+.ad-slot small{display:block;font:500 11px/1 JetBrains Mono,monospace;letter-spacing:.14em;color:var(--dim);margin-bottom:6px}
+.ad-slot iframe{border:0;width:100%;max-width:100%;display:block;margin:0 auto;overflow:hidden}
+</style>
+</head>
+<body class="steel">
+<header class="top">
+  <div class="brand mono"><div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#17191C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>VORTEX AI GARAGE</div>
+  <a class="btn-ghost mono" href="#wall">BROWSE THE WALL ↓</a>
+</header>
+
+<section class="hero peg">
+  <div class="wrap">
+    <div class="hero-l">
+      <span class="mono" style="font-size:14px;color:var(--yellow);letter-spacing:.16em">TOOL WALL · 10 STYLES</span>
+      <h1 class="tape" style="transform:rotate(-1.2deg)">Explainer video</h1>
+      <h1 class="tape" style="transform:rotate(.8deg);background:var(--yellow);color:#111">prompts</h1>
+      <p>Pick a style off the wall, fill in the work order, and paste it into Claude with your voiceover and script. You get a finished animated video back as an MP4, plus a thumbnail.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="num mono">01</span><div><b>Pick a style</b><span class="d">Every tag plays a live sample of the look.</span></div></li>
+      <li class="step"><span class="num mono">02</span><div><b>Fill the work order</b><span class="d">Format, captions, music, sound, brand slot, your script.</span></div></li>
+      <li class="step"><span class="num mono">03</span><div><b>Paste into Claude</b><span class="d">New chat, attach your MP3, paste the prompt. Export the MP4.</span></div></li>
+    </ol>
+  </div>
+</section>
+<div class="hazard" aria-hidden="true"></div>
+<div class="ad-slot" id="ad-top" data-h="90"><small>ADVERTISEMENT</small></div>
+
+<main id="wall" class="wall peg">
+  <div class="wrap">
+    <div class="wall-head">
+      <h2>The tool wall</h2>
+      <span class="mono" style="font-size:14px;color:var(--muted)">16:9 + 9:16 · up to 8 min · MP4 + thumbnail</span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="ad-slot" id="ad-mid" data-h="250"><small>ADVERTISEMENT</small></div>
+</main>
+
+<div class="ad-slot" id="ad-bottom" data-h="250"><small>ADVERTISEMENT</small></div>
+<footer>
+  <span>Made by Vortex AI Garage · samples are drawn live in your browser; your video follows your own script.</span>
+  <span class="mono">v0.3</span>
+</footer>
+
+<div class="backdrop" id="bd" aria-hidden="true">
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="handle" aria-hidden="true"></div>
+    <div class="dhead">
+      <h2 class="tape" id="dTitle">Style</h2>
+      <div class="sub mono" id="dSub"></div>
+      <button class="x" id="dClose" aria-label="Close">✕</button>
+    </div>
+    <div class="dbody">
+      <div class="dprev">
+        <canvas id="dCanvas" width="1280" height="720" aria-label="Live sample of the style"></canvas>
+        <div class="prow"><span>Sample scene, drawn live. Your video follows your script.</span><button class="small-btn" id="dPause" type="button">Pause</button></div>
+        <div class="facts">
+          <div><h3>WHAT IT LOOKS LIKE</h3><p id="dLooks"></p></div>
+          <div><h3>BEST FOR</h3><p id="dBest"></p></div>
+        </div>
+        <div class="note" id="dNote"></div>
+        <div class="note">You attach: your voiceover MP3 <b>(required)</b>. Optional: an SRT timing file, images, your logo. Voiceovers over 90 seconds are built in ~60-second chapters (up to 8 minutes).</div>
+      </div>
+      <form class="order" id="order" onsubmit="return false">
+        <h3>WORK ORDER</h3>
+        <div class="wo" id="woNo"></div>
+        <div class="field"><span class="lab" id="fmtL">Format</span>
+          <div class="seg" role="group" aria-labelledby="fmtL" data-k="format">
+            <button type="button" data-v="16:9">Horizontal 16:9</button><button type="button" data-v="9:16">Vertical 9:16</button></div></div>
+        <div class="field"><span class="lab" id="capL">Captions</span>
+          <div class="seg" role="group" aria-labelledby="capL" data-k="captions">
+            <button type="button" data-v="Off">Off</button><button type="button" data-v="Lines">Lines</button><button type="button" data-v="Word-by-word">Word-by-word</button></div></div>
+        <div class="field"><span class="lab">Audio</span>
+          <label class="chk"><input type="checkbox" id="music"><span>Background music<small>Original music made in code, kept under your voice.</small></span></label>
+          <label class="chk"><input type="checkbox" id="sfx"><span>Sound effects<small>Subtle effects on reveals and transitions.</small></span></label></div>
+        <div class="field"><span class="lab">Extras</span>
+          <label class="chk"><input type="checkbox" id="storyboard"><span>Storyboard first<small>Plan + preview frames, then wait for your approval.</small></span></label>
+          <label class="chk"><input type="checkbox" id="srt"><span>I'll attach an SRT<small>Exact timing; best for word-by-word captions.</small></span></label>
+          <label class="chk"><input type="checkbox" id="images"><span>I'll attach images<small id="imgHint">Used as assets in the style.</small></span></label></div>
+        <div class="field"><span class="lab">Brand slot</span>
+          <label class="chk"><input type="checkbox" id="brandOn"><span>Add my brand<small>Corner mark + 2-second end card.</small></span></label>
+          <div id="brandBox" style="display:none">
+            <label for="brandName" style="font-size:14px;font-weight:600">Brand name</label>
+            <input type="text" id="brandName" placeholder="Your channel name" maxlength="60">
+            <label class="chk"><input type="checkbox" id="logo"><span>I'll attach my logo</span></label></div></div>
+        <div class="field"><label class="lab" for="script">Your script <span style="font-weight:400;font-size:13px">(optional here; you can paste it in Claude instead)</span></label>
+          <textarea id="script" placeholder="Paste the exact words of your voiceover…"></textarea></div>
+        <div class="chips" id="chips" aria-live="polite"></div>
+        <button class="copy" type="button" id="copyBtn">COPY PROMPT</button>
+        <div class="hint">Paste it into a new Claude chat and attach your MP3<span id="attachMore"></span>.</div>
+        <div class="manual" id="manual"><label for="manualTa" style="font-size:13px">Couldn't copy automatically. Select all and copy:</label><textarea id="manualTa" readonly></textarea></div>
+      </form>
+    </div>
+    <div class="dnav"><button class="small-btn" id="prevS" type="button">← Previous style</button><button class="small-btn" id="nextS" type="button">Next style →</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status">Prompt copied</div>
+
+<script type="application/json" id="data">{"core": "# VORTEX AI GARAGE — ANIMATED EXPLAINER PROMPT · {{STYLE_NAME}}\nCore template v0.3\n\n## 0. WHAT YOU ARE MAKING\n\nTurn the attached voiceover and the script at the end of this prompt into a finished animated explainer video in the **{{STYLE_NAME}}** style.\n\nThe voiceover is the master. The video lasts exactly as long as the narration (plus a 2-second end card only if the brand slot is on), and every visual beat lands on the words it illustrates.\n\nBuild the animation yourself in JavaScript as a playable HTML artifact, then deliver a real MP4 file and a thumbnail. Do not use video-generation models, stock footage or Claude Code.\n\n---\n\n## 1. PROJECT SETTINGS — the only part that changes between videos\n\n- **Style:** {{STYLE_NAME}}\n- **Format:** {{FORMAT}}\n- **Voiceover:** attached MP3 *(required)*\n- **Script:** pasted in section 16 *(required)*\n- **Timing file (SRT):** {{SRT}}\n- **Images:** {{IMAGES}}\n- **Storyboard first:** {{STORYBOARD}}\n- **Captions:** {{CAPTIONS}}\n- **Background music:** {{MUSIC}}\n- **Sound effects:** {{SFX}}\n- **Brand slot:** {{BRAND}}\n- **Thumbnail:** always — 1280×720 for 16:9, 720×1280 for 9:16\n- **On-screen language:** English\n- **Export:** MP4 (H.264 video + AAC audio), 30 fps\n\nThese settings are the single source of truth. Nothing else in this prompt is a setting, a topic or a scene list. Examples in the style module show the kind of thing the style can do; they are not content for this video.\n\n---\n\n## 2. GROUND RULES\n\n1. **The script is the content.** Do not research, and do not add facts, statistics, dates, names, quotes or claims that are not in the script. Any number shown on screen comes from the script word for word. If a line looks wrong, illustrate it as written and mention it in your delivery note.\n2. **Stay neutral.** Add no hook, call to action, subscribe prompt, product mention or branding unless the brand slot is on.\n3. **Short on-screen text.** Labels and headlines are keywords and short phrases taken from the script, not full sentences. Captions are the only exception.\n4. **Real brands and people.** Never draw a real logo or a recognisable likeness of a real person from memory. Use uploaded images when they are provided; otherwise use neutral stand-ins (a generic phone, a generic figure, a name label).\n5. **Original work.** Design the visuals for this script. Do not recreate a known film, show or another creator's video.\n6. **Don't stall.** Ask a question only if a required input is missing or unreadable. Make every creative decision yourself.\n\n---\n\n## 3. STYLE MODULE — {{STYLE_NAME}}\n\n{{STYLE_MODULE}}\n\nThe style module decides the look, the motion vocabulary and the sound character. The rest of this prompt decides the workflow, timing, quality bar and export. When they seem to conflict, the style module wins on look; this core wins on timing, readability and export.\n\n---\n\n## 4. INPUT CHECK — do this first and report it in 3–5 lines\n\n- **Voiceover:** decode the file and report its exact duration. If you cannot read it, say so and ask the user to attach it again.\n- **Script:** count the words and compare with the audio length (narration usually runs 130–170 words per minute). If they clearly don't belong together, stop and say so.\n- **SRT:** if attached, parse it. Its times override estimated timing.\n- **Images:** list each one with a short note on what it shows and where you will use it. Embed images in the artifact as data URIs, because artifacts cannot load remote files.\n- **Workspace:** check whether this chat can run code with files (Python or Node, ffmpeg, and a headless browser such as Chromium through Playwright). This decides the export route in section 13. Say which route you will use.\n\n---\n\n## 5. TIMING MAP — the backbone of the video\n\nBuild the timing map before designing anything.\n\n1. Split the script into sentences, then into **beats**. A beat is one idea, usually 2–6 seconds long.\n2. Find where each sentence starts in the audio:\n   - **With an SRT:** use its times.\n   - **Without one:** detect pauses in the decoded audio (short-window RMS energy; a pause is energy below a threshold for at least ~0.18 s). Match sentence boundaries to pauses in order, using word counts as a guide. Spread word times inside a sentence by character count. Mark this timing as *estimated*.\n3. Give every beat a start time, an end time, the words it covers and what changes on screen.\n4. Store the map as one data array in the code. Animation, captions, sound effects and music changes all read from it. Never keep a second hard-coded timeline.\n\n**Sync rule:** a visual appears on the word it illustrates or up to 0.3 s before it, never after.\n\n---\n\n## 6. CHAPTER MODE — voiceovers longer than 90 seconds\n\nSupported narration length: up to 8 minutes.\n\n1. Cut the timing map into chapters of about 60 seconds, always at a sentence pause, never mid-sentence. Each chapter keeps its exact start and end time on the master audio.\n2. First, show a short chapter plan (chapter | time range | what it covers | visual idea) so the palette, characters and recurring objects stay consistent across the whole video.\n3. Build the shared engine once (rendering, style kit, audio, captions, export). Each chapter is a scene module on top of that engine.\n4. Build chapter 1 completely, render it and deliver it. Then continue chapter by chapter. If you run low on room, stop at a chapter boundary and tell the user to reply **\"next chapter\"**.\n5. Joining the chapters:\n   - **Workspace route:** render every chapter to MP4 with identical settings, join them with ffmpeg's concat demuxer (`-c copy`), then add the full-length audio mix once over the joined video so the sound has no seams.\n   - **Artifact route:** each chapter exports its own file, starting at its exact audio offset. Tell the user the order and that they join the files in their editor (for example CapCut). Offer the full audio mix as a separate file if you can.\n\n---\n\n## 7. STORYBOARD — only when \"Storyboard first\" is On\n\nPresent:\n- a summary of the timing map;\n- a scene table: time | script words | visual | motion | on-screen text | sound;\n- an artifact with real rendered preview frames (one per scene), drawn with the same engine and style as the final video.\n\nThen stop and wait for \"approved\" or for changes. When Storyboard is Off, plan internally and build the video directly.\n\n---\n\n## 8. VISUAL STANDARDS — all styles\n\n- **Keep it moving.** Change something meaningful every 2–4 seconds: a new element, a state change, a camera move or a transformation. No static hold longer than about 3 seconds.\n- **One idea at a time.** One main visual idea on screen; labels and supporting graphics stay secondary.\n- **Continuity.** Carry objects, characters and lines from one beat into the next. Transitions grow out of the drawings: a morph, a pan along a path, a zoom into a detail, an object handed to the next scene. Use a hard cut only as a deliberate punch.\n- **Motion quality.** Eased, never linear. Staged: big shape first, then details, then labels. Overlapping, so the next thing starts before the last one fully settles. A small settle at the end; no cartoon bounce unless the style asks for it.\n- **Readable at phone size.**\n  - 16:9: headlines at least 52 px, labels at least 26 px.\n  - 9:16: headlines at least 64 px, labels at least 34 px.\n  - Put text on a calm area or on a backing panel.\n- **Safe areas.**\n  - 16:9: keep text at least 80 px from every edge.\n  - 9:16: keep text and key action out of the top 180 px, the bottom 400 px and the right 140 px (Shorts interface).\n- **9:16 is its own composition.** Stack elements vertically, make them bigger and show fewer at once. Never just crop the 16:9 layout.\n- **Uploaded images.** Treat them as assets inside the style (cut-out border, print texture, framed photo, whatever the style module says). Never stretch them. Crop with intent.\n\n---\n\n## 9. AUDIO\n\n- **Voiceover is the master clock.** Never time-stretch, trim, re-voice or synthesise the narration. Playback, seeking and export all follow the audio.\n- **Music (if On):** original music written in code with Web Audio, in the mood the style module describes.\n  - It sits well under the voice: roughly 18–22 dB below speech.\n  - It dips further while words are spoken (ducking driven by the timing map) and lifts a little in pauses and at chapter changes.\n  - It fades in over the first second and resolves at the end.\n  - In chapter mode it is one continuous piece across the full runtime.\n- **Sound effects (if On):** subtle, and scheduled from the timing map, never fired from inside render calls.\n  - Use them on reveals, connections, impacts and transitions, not on every beat.\n  - They are never louder than the voice.\n  - Seeking must not replay sounds from earlier in the video.\n- **Final mix:** the voice is clear and on top. Target about −14 LUFS integrated loudness and a true peak of −1 dBTP or lower, with no clipping. If you can measure it in the workspace, measure it and report it.\n\n---\n\n## 10. CAPTIONS — only when Captions is not Off\n\n- Caption text comes from the script, word for word. Timing comes from the SRT if one is attached, otherwise from the timing map.\n- **Lines:** 1–2 lines at a time, about 38 characters per line in 16:9 or about 22 in 9:16. Break at natural phrase boundaries, and keep each caption on screen while its words are spoken.\n- **Word-by-word:** show a short phrase (2–5 words) at a time and highlight the word being spoken in the style's accent colour.\n  - **Word timing without an SRT:** inside each sentence, first spread the words across the sentence's time by syllable count. Then look at the audio's energy in 10 ms windows and snap each word start to the nearest small dip in energy within ±150 ms. Let the highlight lead the spoken word by about 50 ms rather than trail it.\n  - Mention in the delivery note when word timing was estimated.\n- **Look:** use the style's typeface. Draw the text on a soft backing (a translucent dark pill on light styles, a light pill on dark styles) or with a clean outline, so it reads over any frame.\n- **Placement:** lower third in 16:9. In 9:16, around 62–70% of the frame height, above the Shorts interface. Captions never cover the key visual; move them up if they would.\n- Captions are drawn into the rendered frames, so they appear in the MP4.\n\n---\n\n## 11. BRAND SLOT — only when Brand is not Off\n\n- **Corner mark:** the uploaded logo, or the brand name set in the style's typeface, at about 70% opacity. Top-right in 16:9; top-left, below the safe area, in 9:16. It appears after the first 2 seconds.\n- **End card:** the brand name and logo, drawn in the style, as a 2-second tail after the narration ends. The music carries it.\n- Never redraw, recolour or distort an uploaded logo, and never invent one.\n\n---\n\n## 12. RENDERING ENGINE AND PLAYER\n\n- **One canvas** at the native resolution: Canvas 2D, or WebGL/Three.js if the style needs 3D. Everything that should appear in the video is drawn into that canvas: drawings, text, captions and brand marks. No important content lives in HTML overlays. When Captions is Off, add no captions or subtitles.\n- **Deterministic.** A `renderAt(t)` function draws the exact frame for time `t`, without depending on earlier frames. All randomness comes from a seeded generator. Preview playback uses `requestAnimationFrame` driven by the audio clock.\n- **Precompute** static geometry, paths and text layout instead of rebuilding them every frame.\n- **Libraries.** In the artifact, load them only from cdnjs.cloudflare.com, cdn.jsdelivr.net or unpkg.com. In the workspace, install them with npm or pip. If a library fails to load, switch to a built-in fallback instead of retrying again and again.\n- **Fonts.** Use Google Fonts in the artifact and wait for them to load before drawing. In the workspace, use installed fonts or bundle the font files.\n- **Player controls:** play/pause, restart, seek bar, current time / total time, music volume, sound-effects volume, caption toggle (when captions are on), Export Video and Download. If the artifact cannot read the attached MP3, add a \"Load voiceover\" file input.\n\n---\n\n## 13. EXPORT — try the routes in this order\n\n### Route A — Workspace render (preferred whenever the chat can run code with files)\n1. Copy the same HTML into the workspace and open it in a headless browser.\n2. Render the audio mix offline (OfflineAudioContext in the page, saved as WAV, or mixed with ffmpeg).\n3. For each frame `t = i / 30`: call `renderAt(t)`, capture the canvas (JPEG at about 0.92 quality, or PNG) and pipe it into ffmpeg.\n4. Encode H.264 (libx264, yuv420p, CRF 18–20, preset veryfast) with AAC audio at 192 kbps and 48 kHz, and use `+faststart`. Write to a temporary file name and rename it only after ffmpeg finishes without errors.\n5. Check the result with ffprobe: codecs, resolution, 30 fps, duration within 0.1 s of the audio, audio stream present. Report what you found.\n\n### Route B — Artifact export (when there is no workspace, or Route A fails)\n1. Preferred: WebCodecs plus an MP4 muxer library (for example mp4-muxer or Mediabunny from a CDN), rendering frame by frame for exact frames rather than real time.\n2. Otherwise: MediaRecorder with an MP4 type, but only if `MediaRecorder.isTypeSupported` says yes. Check the file it produces.\n3. Otherwise: record WebM and label it clearly as WebM. **Never rename a WebM file to .mp4.**\n4. If the artifact cannot start a download, say so and explain how the user can get the file.\n\n### Thumbnail\nRender one hero frame at the thumbnail size (1280×720 or 720×1280) as a PNG. Choose the most explanatory, least cluttered moment. You may add a title of 2–5 words taken from the script. Leave captions and the brand corner mark out of the thumbnail.\n\n---\n\n## 14. CHECKS BEFORE DELIVERY — short and practical\n\n- Render 4–6 full-size frames at the busiest moments and look at them: text is legible, nothing is clipped, safe areas are respected, the style is recognisable.\n- Scrub the timeline: no blank frames and no jumps at beat or chapter joins.\n- Spot-check sync on 3 beats: each visual appears on its words.\n- Audio: the voice is clear over the music, and every enabled track is in the file.\n- File: it is a real MP4 (ffprobe on Route A) and its duration matches the audio.\n\nFix real problems. Don't polish forever.\n\n---\n\n## 15. DELIVERY\n\nHand over the MP4, the thumbnail PNG and the player artifact. Then add a short note (6 lines at most):\n- which export route you used;\n- the final duration;\n- whether timing was exact (SRT) or estimated;\n- the chapters, if any, and how to join them;\n- any script lines that looked doubtful.\n\n---\n\n## 16. SCRIPT\n\n<<<SCRIPT\n{{SCRIPT}}\nSCRIPT>>>\n", "styles": [{"key": "iso", "name": "Isometric Line Art", "tag": "Machines draw themselves, open up and run.", "cat": "TECH · HOW IT WORKS", "looks": "Precise technical line drawings in a fixed isometric view that build themselves, open into cutaways and run as real mechanisms.", "best": "How machines and devices work, systems with flows (energy, data, money), infrastructure.", "note": "Good to know: works best when your script walks through parts and steps; every number shown comes from your script.", "images": "Optional: your own images, used as assets in the style.", "module": "**Identity.** Precise technical line drawings in a fixed isometric view that draw themselves, open up and start working, like an engineering manual coming to life. It is not random wireframe cubes, glowing sci-fi, photoreal 3D or a CAD screenshot. The lines carry the look.\n\n**Palette (dark technical canvas).**\n- Background #0C1726, panels #1A2A3A\n- Main lines: ivory #F6F5EF; secondary lines: cool gray #A8B8C6\n- Accents, used only for what is active right now:\n  - turquoise #38D8D2: motion, power, the current focus\n  - orange #FFAF65: heat, energy, fuel, cut faces, warnings\n  - ultramarine #648CFF: fluids, data, a second flow\n  - mint #A8F2D2: guides, confirmations, measurements\n\nResting objects stay ivory and gray, so the eye always finds the accent.\n\n**Projection.**\n- True isometric (30°), orthographic, the same projection for the whole video.\n- The camera only pans and zooms: no rotation and no perspective.\n- Equal objects look the same size anywhere in the frame.\n- Build every object with real height, width and depth.\n\n**Line hierarchy.** Line widths stay constant in screen pixels while zooming.\n- Silhouettes: 2.4–2.8 px ivory.\n- Structural edges: 1.4–1.8 px.\n- Fine detail: 0.8–1.1 px gray.\n- Active traces: 2–4 px in an accent colour.\n- Construction guides: 1 px dashed mint, faded out once the object is built.\n\n**Objects.**\n- Build them from boxes, extruded profiles, cylinders, tubes and toothed gears.\n- An object must be recognisable by its silhouette before its label appears.\n- Fill faces with dark tones slightly lighter than the background (top face lightest, then the right face, then the left) so front surfaces hide back edges.\n- Never show a see-through tangle of lines unless it is a deliberate X-ray moment.\n\n**Signature moves.**\n1. **Self-drawing construction.** The silhouette traces itself (revealed by arc length so long and short lines draw at a natural speed), then the structure, then the details. Fills fade in after the lines.\n2. **Assembly.** Parts drop or slide along an axis into place, with a tiny settle and a soft click.\n3. **X-ray.** The outer shell fades to ghost lines and the inside appears.\n4. **Cutaway / exploded view.** A section slides off along an axis; cut faces get orange hatching. Parts separate along guide lines, then reassemble.\n5. **Mechanisms that really run.** Linked motion with correct pivots: cranks, meshing gears with matching tooth rates, valves, levers, belts. Cause and effect happen in sync.\n6. **Flow along paths.** Dots travel along drawn pipes, wires and routes. The colour shows what is flowing.\n7. **Camera journeys.** Push into a mechanism, track along a path, pull back to the whole system. Everything not in the current beat dims to about 10% so the focus reads instantly.\n\n**Infographic layer.**\n- Numbered callouts with leader lines, and dimension rules.\n- Small cards in a corner on dark panels: dials, bars, cycle rings, before/after values. Any number on them comes from the script.\n- One headline area at top-left: a small monospace kicker, a title and a sub-line, over a soft dark backdrop.\n\n**Type.** A clean grotesk such as Inter (600) for titles. A monospace such as JetBrains Mono or IBM Plex Mono for kickers, labels and values.\n\n**Where it shines.** How machines and devices work inside; systems with flows (energy, water, data, money, goods); buildings and infrastructure; processes with stages; before/after comparisons.\n\n**Sound.**\n- **Music:** minimal electronic. Warm low-passed pad chords, a soft pulsing bass, a plucked arpeggio with a dotted-eighth echo; light kick and hats join once the explanation gets going. The music opens up at big reveals.\n- **Sound effects:** fine ticks as lines finish drawing, soft clicks with low thuds when parts lock into place, filtered-noise whooshes on camera moves, small blips for flows, mechanical clacks for mechanisms.\n\n**9:16 notes.** Zoom closer and show one object at a time. Put the headline at the top, just below the safe area, and the info cards below the object.\n\n**Avoid.** Heavy neon glow, spinning cubes, perspective tilt, every line the same weight, tiny labels, and flow lines crossing in a way that suggests a connection that doesn't exist.\n\n**Tech notes.**\n- Canvas 2D with your own isometric projection is enough; Three.js is optional.\n- Precompute the 2D paths. Apply the camera with `setTransform` and divide line widths by the zoom.\n- Draw in painter's order by depth. Use a convex hull for cylinder silhouettes."}, {"key": "noir", "name": "Case File Noir", "tag": "A flashlight sweeps the evidence board.", "cat": "STORY · INVESTIGATION", "looks": "A dark evidence board: Polaroids, typed notes, red string and redaction bars, revealed by a sweeping flashlight.", "best": "True crime told responsibly, scams and fraud, cyber attacks, historical mysteries.", "note": "Good to know: attach your own photos to fill the Polaroids, otherwise Claude draws simple icons.", "images": "Optional: photos for the Polaroids and pinned evidence.", "module": "**Identity.** A detective's evidence board in a dark room: Polaroids, typed notes, red string and redaction bars, revealed by a sweeping flashlight. It feels like a true-crime documentary that walks you through the case. It is not gory, sensational or horror.\n\n**Palette (dark office, one lamp).**\n- Room: near-black brown #0D0A07 to #1D1610\n- Cork board: warm brown #7A5A3A with flecks; wood frame #2B1D12\n- Paper and Polaroids: aged white #EEE7D8; typewriter ink #2B2520\n- String and pins: red #B3261E / #D23A2E\n- Stamps: faded red #C8281E at about 75% opacity\n- Light: warm flashlight glow #FFECBE at low opacity\n\n**Materials.**\n- **Polaroids:** white frame, dark photo area holding a simple line icon or an uploaded image, a handwritten caption below (1–3 words from the script).\n- **Typed notes:** typewriter text with black redaction bars that can peel away.\n- **Red string:** slightly sagging curves pinned between items.\n- **Stamps:** words like CONFIDENTIAL, VERIFIED or CASE CLOSED, used only when they fit the script.\n- **Vignette:** the whole frame stays dark except where the light falls.\n\n**Signature moves.**\n1. **Flashlight sweep.** A pool of warm light moves across the board, revealing items one at a time while the rest stays in shadow.\n2. **Pin and string.** A new item is pinned, then a red string draws from the last clue to it.\n3. **Redaction peel.** A black bar slides off a typed line to reveal the key words from the script.\n4. **Typewriter type-on.** Notes type themselves letter by letter, with a carriage-return move.\n5. **Zoom into a Polaroid.** The camera pushes into one photo, which becomes the next scene.\n6. **Stamp slam.** A stamp lands with a small shake to mark a conclusion.\n\n**Infographic layer.** Case numbers and dates only from the script, numbered evidence tags, a timeline drawn as a string with pinned cards, handwritten circles and arrows. The headline is typed in typewriter type at the top-left or bottom.\n\n**Type.** A typewriter face for notes and headlines (e.g. \"Special Elite\", \"Courier Prime\"); a handwriting face for captions (e.g. \"Caveat\").\n\n**Images.** Uploaded images go into the Polaroids or are pinned as photos (desaturated and warmed to fit the lamp light). With no images, Polaroids hold simple line icons drawn in code.\n\n**Where it shines.** True crime told responsibly, scams and fraud, cyber attacks, historical mysteries, investigations, \"what really happened\" stories.\n\n**Sound.**\n- **Music:** noir and tense: low double-bass pulse, soft brushed drums, muted piano notes, an occasional low drone; it rises at reveals.\n- **Sound effects:** flashlight click, pin push, string twang, typewriter keys and bell, paper peel, stamp thud, room tone.\n\n**9:16 notes.** One Polaroid or note at a time, large; the string runs vertically to the next item; the light pool is centred.\n\n**Avoid.** Blood, weapons in use, graphic crime-scene detail, mocking victims, invented names or case numbers, and a fully lit board (the darkness is the style).\n\n**Tech notes.** Canvas 2D. Draw the whole board, then a full-frame darkness layer, cut by a radial gradient at the flashlight position. Reveal string as a quadratic curve by arc length. Cache Polaroids as offscreen images."}, {"key": "phone", "name": "Phone Screen Story", "tag": "The story unfolds on a phone screen.", "cat": "STORY · APPS & ONLINE LIFE", "looks": "Chats, notifications, feeds and app screens on a phone, with callouts outside it pointing at what really matters.", "best": "Scams and online safety, how apps or algorithms work, social media, AI tools, digital habits.", "note": "Good to know: apps are generic and invented; real logos appear only if you attach them.", "images": "Optional: screenshots to show inside the phone.", "module": "**Identity.** The whole explanation happens on a smartphone: chats, notifications, feeds, app screens and settings. Annotations outside the phone point out what is really going on. It feels like a friend walking you through their screen. It is not a real app's interface copied pixel for pixel, and no real brand logos appear.\n\n**Palette.**\n- Stage around the phone: deep gradient, violet-navy #231A45 to #0D1024 (or a light #EEF1F7 for a calm topic)\n- Phone: black bezel #0B0B10; screen in a light UI theme: #F2F2F7 background, white cards, grey text #8E8E93\n- UI accents: link blue #1B6EF3, alert red #FF3B30, success green #34C759\n- Annotation colour (outside the phone): coral #FF5A5F, or mint #6EE7B7 for positive tips\n\n**Phone and UI.**\n- A modern phone with rounded corners and a notch or pill, at a believable size (about 60–70% of the frame height in 16:9, larger in 9:16).\n- Interfaces are generic and invented: an unnamed messaging app, a generic feed, a generic bank or shop app, generic settings.\n- Names, numbers, links and handles are clearly fictional or taken from the script.\n- Text inside the UI stays short and legible.\n\n**Signature moves.**\n1. **Message arrival.** Chat bubbles pop in with a typing indicator first, timed to the narration.\n2. **Notification drop.** A banner slides down over the screen, or the lock screen fills with alerts.\n3. **Scroll and stop.** The feed scrolls, then stops on the item the narration is about; that item gets highlighted.\n4. **Tap and transition.** A finger-tap ripple opens the next screen (link → page → form), showing the flow step by step.\n5. **Push-in and pull-out.** The camera pushes into one UI detail (a link, a fee, a toggle), then pulls back to the whole phone.\n6. **Annotation callouts.** Outside the phone, short labels with lines and small circles point at exact UI elements.\n\n**Infographic layer.** Callouts with a bold keyword and one short line of explanation, step numbers for flows, a small side card for a key fact from the script. The headline is at the top-left on the stage, never inside the phone.\n\n**Type.** A system-like sans for the UI (e.g. \"Inter\"); the same sans in heavier weights for headlines and callouts.\n\n**Images.** Uploaded screenshots or images appear inside the phone screen (cropped to fit, never stretched). Real logos appear only if the user uploads them.\n\n**Where it shines.** Scams and online safety, how apps or algorithms work, social media, AI tools, digital habits, privacy settings, money apps.\n\n**Sound.**\n- **Music:** modern and light: soft lo-fi or minimal electronic, a gentle beat that tightens for warnings.\n- **Sound effects:** message pops, notification chimes (generic, not a real brand's sound), keyboard taps, scroll swishes, tap clicks, a low alert tone for red flags.\n\n**9:16 notes.** The phone fills most of the frame; callouts sit above and below it; the camera pushes into UI details more often.\n\n**Avoid.** Real brand interfaces or logos, realistic phone numbers or links that could be real, tiny UI text, more than about 4 callouts at once, and fake reviews or endorsements presented as genuine.\n\n**Tech notes.** Canvas 2D. Draw the phone and UI from rounded rectangles and text. Keep each screen as a function of time so scrolling and transitions are deterministic. Clip the screen content to the screen shape."}, {"key": "hud", "name": "Holographic HUD", "tag": "Wireframes scan in and panels unfold.", "cat": "TECH · FUTURE & AI", "looks": "Glowing wireframe objects scan into existence while data panels unfold and targets lock on.", "best": "AI and computing, chips and hardware, space, the human body, future tech, product breakdowns.", "note": "Good to know: readouts only show numbers from your script; decorative bars are labelled illustrative.", "images": "Optional: your own images, used as assets in the style.", "module": "**Identity.** A sci-fi heads-up display: glowing wireframe objects scan into existence, panels unfold beside them, and targets lock on to show what matters. It feels like the briefing screen of a near-future lab. It is not a gaming HUD covered in random numbers, a messy cyberpunk scene or photoreal 3D.\n\n**Palette (dark lab).**\n- Background: deep navy #020A14 to #0B2A44, with a soft radial glow behind the main object\n- Primary glow: cyan #4FF3FF; bright core #B6FFFF\n- Secondary: violet #8A7CFF for a second system or comparison\n- Alerts: amber #FFB547 for warnings or limits\n- Panel fill: translucent #061E30 at about 75% opacity, with a thin cyan outline and a clipped corner\n\n**Drawing language.**\n- Objects are wireframe and edge-lit (outlines, contour rings, grid surfaces) with faint translucent fills.\n- A subtle background grid sits on the floor plane or the screen.\n- Glow is restrained: one glow pass on lines, never a blur over the whole frame.\n- Everything feels measured: brackets, ticks, rings.\n\n**Signature moves.**\n1. **Scan-in.** A horizontal scan line sweeps and builds the object behind it, line by line.\n2. **Target lock.** Corner brackets snap around a component and a label panel slides out with a leader line.\n3. **Exploded hologram.** Layers of the object separate vertically with glowing guide lines, then recombine.\n4. **Data panels.** Panels unfold (scaleY from the middle), and bars fill or values count, using only numbers from the script.\n5. **Orbit rings.** Dashed rings rotate slowly around the object to show a system or cycle.\n6. **Signal flow.** Pulses of light travel along circuit-like paths between components.\n\n**Infographic layer.** Clipped-corner panels, monospace labels, progress bars, small radar or ring gauges, and corner brackets. Decorative readouts are labelled as relative or illustrative; never show invented specs. The headline is thin, wide-spaced type at the top-left with a short cyan rule.\n\n**Type.** A thin or light geometric sans for headlines (e.g. \"Inter\" 300, \"Exo 2\" 300); a monospace for labels (e.g. \"JetBrains Mono\").\n\n**Where it shines.** AI and computing, chips and hardware, space, medicine and the human body, future technology, product breakdowns, cybersecurity.\n\n**Sound.**\n- **Music:** cool electronic: soft arpeggiated synths, airy pads, a subtle pulse; it builds at assembly moments.\n- **Sound effects:** scan sweeps, soft UI beeps and confirms, bracket clicks, data chirps, low hums under holograms.\n\n**9:16 notes.** The object is centred and large; panels stack above and below it, never beside; the scan runs top to bottom.\n\n**Avoid.** Fake specification numbers, unreadable micro-text, heavy bloom everywhere, rainbow colours, constant spinning, and clutter in every corner.\n\n**Tech notes.** Canvas 2D with an isometric or simple 3D projection (Three.js optional for real 3D wireframes). For the glow, draw each line twice: a wide, low-alpha stroke with shadowBlur, then a thin bright core. Reveal objects with a clipping rectangle that moves with the scan line."}, {"key": "vox", "name": "Vox-Style", "tag": "Archival cut-outs, old papers and label cards.", "cat": "DOCUMENTARY · HISTORY", "looks": "Engraved portraits and old newspapers cut out with white borders on a bright wall, with label cards naming the key fact.", "best": "History, origins of everyday things, economics through time, famous inventions.", "note": "Good to know: for real portraits and documents, attach your own images; without them Claude draws engraved-style figures.", "images": "Recommended for this style: your own portraits, photos or documents (e.g. made with Nano Banana).", "module": "**Identity.** A bright archival paper collage: engraved portraits and old newspapers cut out with white sticker borders, layered on a clean off-white wall, with simple label cards that name the key fact. It feels like a smart editorial documentary told with history's own paper. It is not dark or moody, not a scrapbook, and not a slideshow of photos.\n\n**Palette (archive on a bright wall).**\n- Wall background: warm off-white #F2EFE8 with a very soft paper texture and gentle vignette\n- Archival paper: aged cream #E9DDC2 to tan #D6C29C, with darker edges #B49A6E\n- Ink and print: sepia black #2B241C\n- Label cards: light card stock #F5F1E6 with a crisp shadow\n- One accent, used sparingly: brick red #B5462F or teal #2E6F73 for an underline, arrow or tag\n\n**Materials.**\n- **Cut-outs:** every person, object or document has a thick white cut border (8–14 px) and a soft shadow, like a sticker or scissors cut-out.\n- **Old paper:** torn or deckled edges, fold creases, slight discolouration, printed columns with old-style headlines.\n- **Label cards:** bold serif text (1–3 words or a number from the script), placed over or next to the thing they name.\n- **Engraving look:** portraits and objects drawn in code use fine cross-hatched lines in sepia, like 19th-century prints.\n\n**Signature moves.**\n1. **Cut-out entrance.** A cut-out slides or pops onto the wall with a slight rotation and settles; its shadow tightens.\n2. **Label card drop.** A card lands over a document to name the key fact (a price, a date, a name from the script).\n3. **Newspaper unfold.** An old page slides in, partly behind the cut-out, and its headline gets an underline or a card.\n4. **Layered parallax.** Slow push-ins with the wall, paper and cut-out moving at different speeds.\n5. **Swap and compare.** Two cut-outs or two prices side by side, with arrows between them.\n6. **Ink annotations.** A simple hand-drawn arrow or circle in the accent colour points to one detail.\n\n**Infographic layer.** Label cards, small dated tags (dates only from the script), simple arrows, a thin timeline strip of paper for chronology. The headline is a label card or bold serif type at the top.\n\n**Type.** A bold old-style serif for labels and headlines (e.g. \"Playfair Display\" 700, \"Libre Caslon Text\" 700); a newspaper blackletter or condensed serif only inside newspaper props.\n\n**Images.** When images are uploaded (portraits, photos, documents, for example made with Nano Banana), use them as the main cut-outs: white border, shadow, slight rotation, sepia grade if needed to match. When none are uploaded, draw engraved-style figures and objects in code and keep faces generic.\n\n**Where it shines.** History, the origins of everyday things, economics through history, famous inventions, \"how X became Y\" stories.\n\n**Sound.**\n- **Music:** light documentary score: plucked strings, soft piano, a warm pulse; slightly vintage in feel.\n- **Sound effects:** paper slides and rustles, card taps, gentle whooshes on push-ins, a soft stamp on key labels.\n\n**9:16 notes.** One cut-out large in the centre, the newspaper behind it, the label card above; slow vertical push-ins.\n\n**Avoid.** Dark backgrounds, glossy effects, readable fake article text (keep body text abstract), invented quotes, and real people's likenesses drawn from memory.\n\n**Tech notes.** Canvas 2D. Build the white border by drawing the shape enlarged with a white fill before the shape itself. Generate torn edges from seeded noise. Draw engraving hatching with clipped line sets, cached per object."}, {"key": "cine", "name": "Cinematic Stickman", "tag": "Rim-lit characters in moody night scenes.", "cat": "STORY · PEOPLE & BEHAVIOUR", "looks": "Simple flat characters with coloured rim light acting in dark, cinematic rooms, with glowing stat badges above them.", "best": "Psychology, health and sleep, money habits, relationships, \"what happens when…\" stories.", "note": "Good to know: badges show numbers from your script; the sample uses example numbers.", "images": "Optional: your own images, used as assets in the style.", "module": "**Identity.** Simple flat characters in moody, cinematic 2.5D sets: dark rooms, night streets, glowing windows. Each figure has a coloured rim light, and floating badges show the numbers. It feels like a short animated film that explains something. It is not a whiteboard, not ink on paper, and not a bright cartoon.\n\n**Palette (night set).**\n- Set background: deep blue-navy #0F1B2D to #16263B, with darker shadows #0A1220\n- Set details: muted slate #2A3A50; warm light sources: amber #F2B25C (lamps, doors, windows at dusk)\n- Character bodies: flat solid colours: coral #E8603C, violet #8B6CF0, teal #2FB7A8, mustard #E8B04B; heads and limbs near-black #0B111B\n- Rim light on every character: cyan #4FD8F0 (or warm amber when lit from a lamp)\n- Badges: dark pill with a coloured outline (cyan for good or positive, amber for warning, coral for bad)\n\n**Sets and light.**\n- Every scene is a simple, believable place: a bathroom, kitchen, office, street, bedroom, shop. It is built from 3–5 flat layers (back wall, furniture, foreground) that move at slightly different speeds for parallax.\n- Light comes from a source in the set (window glow, ceiling strip, screen) with a soft radial bloom. Floating dust particles drift slowly.\n\n**Characters.**\n- Round head, simple face: dot eyes and a small mouth or brow line for emotion.\n- Body: a solid coloured rectangle with soft corners; stick limbs with joints; feet on the ground line.\n- Rim light: a 2–3 px coloured edge on the side facing the light.\n- They act with clear poses, small idle motion (a breath, a blink) and object handling (baskets, phones, mugs).\n\n**Signature moves.**\n1. **Stat badges.** Numbers from the script pop in as glowing pill badges above characters or objects and count up or down.\n2. **Light changes the mood.** Lights dim, a window turns from night to dawn, a screen glows; light is used to show change.\n3. **Parallax camera.** Slow lateral pans and push-ins across the layered set.\n4. **Split comparison.** Two characters or two rooms side by side, showing different outcomes.\n5. **Freeze and point.** The action freezes, the set dims and a label or arrow highlights one detail, then the action resumes.\n6. **Scene-to-scene walk.** A character walks through a door into the next set.\n\n**Infographic layer.** Glowing pill badges, thin cyan arrows, small dark info cards with one number or word, simple bar meters above heads. The headline sits at the top-left in clean white type.\n\n**Type.** A rounded geometric sans (e.g. \"Nunito\" 800 or \"Poppins\" 700) for badges and headlines.\n\n**Where it shines.** Psychology, health and sleep, relationships, money habits, social behaviour, \"what happens when…\" stories, statistics about people.\n\n**Sound.**\n- **Music:** cinematic, intimate: soft piano or felt-piano motifs, warm pads, a slow pulse; it builds gently at reveals.\n- **Sound effects:** room tone, soft footsteps, light switches, door creaks, gentle chimes when badges appear, a low swell on mood changes.\n\n**9:16 notes.** One character in a tall set (doorway, corridor, window); badges above the head; vertical camera moves.\n\n**Avoid.** Bright flat daylight everywhere, outlines on bodies, detailed faces, crowded rooms, and badges with long text.\n\n**Tech notes.** Canvas 2D. Keep each set as layered vector shapes. Draw the bloom as cached radial gradients and the rim light as an offset stroke clipped to the body. Characters use a joint skeleton with eased poses."}, {"key": "doc", "name": "Documentary Collage", "tag": "Documents, maps and red marker on a dark desk.", "cat": "DOCUMENTARY · INVESTIGATIVE", "looks": "A dark investigations desk where documents, maps and charts are pinned, scanned and circled in red.", "best": "Investigations, business stories, policy explained neutrally, history with documents, timelines.", "note": "Good to know: attach your own documents or photos as evidence; otherwise Claude draws abstract ones.", "images": "Recommended for this style: your own portraits, photos or documents (e.g. made with Nano Banana).", "module": "**Identity.** A dark, investigative documentary look: documents, maps, photos and data are pinned, scanned and highlighted, as if an investigations desk were assembling the story on screen. It is serious, precise and modern. It is not a bright scrapbook, a meme collage or a news-channel lower third.\n\n**Palette (newsroom at night).**\n- Background: near-black charcoal #111317 with a subtle grid or paper-grain texture\n- Documents: off-white #EDEAE2 and grey #C9C6BE\n- Highlight: signal red #E8402F (circles, underlines, arrows, key numbers)\n- Secondary highlight: warm yellow #F2C230, used rarely\n- Map land: muted grey #3A3F47; water: darker #1C2026\n\n**Materials.**\n- Elements are cut-outs with a thin white border and a soft shadow.\n- Documents and printouts have visible text blocks (abstract lines, unreadable except for the key phrase from the script).\n- Photos are halftone or desaturated; maps are flat and muted.\n- Everything sits on the dark board, slightly rotated.\n\n**Signature moves.**\n1. **Document reveal.** A document slides in and the camera pushes in; a red marker circles or underlines the key phrase (taken from the script).\n2. **Highlight sweep.** A red or yellow bar sweeps across a line of text.\n3. **Map drop-in.** A muted map appears, a red pin drops, a region fills in, and a route draws.\n4. **Data card.** A clean chart card slides in; the line draws; the key point gets a red callout.\n5. **Connect the evidence.** Thin red lines link related items across the board as the camera pulls back.\n6. **Scan line.** A light sweeps over a document as if it's being scanned, revealing a hidden layer.\n\n**Infographic layer.** Red circles and arrows drawn with a marker feel, timestamp and date tags (only from the script), small file labels, numbered markers. The headline is bold condensed type at the top-left.\n\n**Type.** A condensed bold sans for headlines (e.g. \"Oswald\" 600, \"Barlow Condensed\" 700); a monospace for file tags (e.g. \"IBM Plex Mono\"); a clean serif for document text.\n\n**Images.** When images are uploaded, they are the evidence: cut out with a white border, desaturated slightly, pinned to the board, highlighted in red where the script points to them. When none are uploaded, draw abstract documents, maps and charts in code.\n\n**Where it shines.** Investigations, business stories, politics and policy explained neutrally, history with documents, \"how did this happen\" timelines.\n\n**Sound.**\n- **Music:** tense, minimal: low synth drones, ticking pulses, sparse piano notes; it builds under reveals.\n- **Sound effects:** paper slides, marker squeaks, camera shutter clicks, scanner sweeps, low hits on key reveals.\n\n**9:16 notes.** One document or map per screen, pushed in large; the red highlight is the focal point; headline at the top below the safe area.\n\n**Avoid.** Bright colours, playful fonts, readable fake text (keep fake text abstract), fake quotes, and too many items on the board at once.\n\n**Tech notes.** Canvas 2D. Cache each cut-out (border, shadow, rotation) as an offscreen image. Draw marker strokes with a jittered, tapered path revealed by arc length."}, {"key": "map", "name": "Map Journey", "tag": "Fly into regions as routes draw and pins drop.", "cat": "DOCUMENTARY · GEOGRAPHY", "looks": "Stylised maps where the camera flies into regions while routes draw, pins drop and areas light up.", "best": "Geography, trade and supply chains, empires and borders, travel, energy, logistics.", "note": "Good to know: maps are stylised, not survey-exact; distances and numbers come only from your script.", "images": "Optional: your own images, used as assets in the style.", "module": "**Identity.** The story travels across stylised maps: the camera flies from a wide view into a region, routes draw, pins drop and areas light up. It feels like a premium travel or geopolitics documentary. It is not a satellite-image screenshot, a cluttered atlas or a children's treasure map.\n\n**Palette (calm cartography).**\n- Water: deep blue #1E3A52, or light #CFE0E8 for a light theme\n- Land: warm sand #E7DCC3, with darker relief edges #CBBE9F\n- Borders: thin grey #8C8576 lines\n- Routes and highlights: coral red #E4573D (main), teal #2A9D8F (second); highlighted regions get a soft fill of the same colour\n- Labels: dark #1F2A33 on land, light #F4F1EA on water\n\nChoose one theme (dark sea or light sea) for the whole video.\n\n**Map drawing.**\n- Coastlines are simplified, smooth shapes drawn in code: stylised and recognisable, not exact GIS data.\n- If precise real borders matter and a GeoJSON library or data can be loaded from a CDN, use it; otherwise draw simplified shapes and keep claims about borders general.\n- Relief is a few soft contour lines or a subtle shadow on coasts; cities are dots with small labels.\n\n**Signature moves.**\n1. **Fly-in.** Start wide, then zoom smoothly into the region the script names, with the camera easing on a curved path.\n2. **Route draw.** A dashed or solid line draws along a path (ships, trade, travel, migration), with a moving marker at its head.\n3. **Pin drop.** Pins fall in with a small bounce and a ripple, and a label card appears.\n4. **Region light-up.** An area fills with colour, pulses once and gets a label.\n5. **Flow arrows.** Thick curved arrows show movement between places; their width can show size, using only numbers from the script.\n6. **Map-to-detail.** The map tilts away or zooms into an inset card with a chart or object, then returns.\n\n**Infographic layer.** Label cards with a small leader line, a scale-bar-style accent (decorative unless the script gives distances), compass detail, small chart cards in a corner. The headline is top-left over a soft panel.\n\n**Type.** A clean sans for labels (e.g. \"Inter\" 600); a classic serif for place-name headlines (e.g. \"Libre Baskerville\" 700); small caps for regions.\n\n**Where it shines.** Geography, trade and supply chains, history of empires and borders, travel, energy, climate, migration, logistics.\n\n**Sound.**\n- **Music:** expansive and documentary: warm strings or pads, a steady low pulse, swells on fly-ins.\n- **Sound effects:** soft whooshes on camera flights, pin taps with a small ripple, a pen-like scratch as routes draw, gentle sonar pings on region highlights.\n\n**9:16 notes.** Use tall map crops; regions centred; route lines run vertically where possible; label cards above or below the map, not over the key area.\n\n**Avoid.** Every country labelled, tiny text, dense borders, exact-looking borders you can't vouch for, and spinning globes for no reason.\n\n**Tech notes.** Canvas 2D with a camera (centre + zoom). Store shapes as paths in map coordinates and draw them through the camera transform. Draw routes as Bézier paths revealed by arc length. Cache the base map at a few zoom levels."}, {"key": "paper", "name": "Paper Cut-Out", "tag": "Construction paper that slides, folds and stacks.", "cat": "EXPLAINER · EVERYDAY TOPICS", "looks": "Hand-cut paper layers on a table that slide in, fold, flip and stack into clear infographics.", "best": "Everyday science, money basics, health habits, history overviews, step-by-step processes.", "note": "Good to know: attached images are printed on paper with a white cut border.", "images": "Optional: your own images, used as assets in the style.", "module": "**Identity.** Hand-cut construction paper layered on a table: shapes slide in, fold, flip and stack into clear infographics, like a craft studio's stop-motion explainer made with editorial taste. It is not clip-art, flat vector, glossy 3D or a children's craft project.\n\n**Palette (warm studio paper).**\n- Table or background: warm kraft #E9DCC4 or soft cream #F3EBDD\n- Paper colours: terracotta #D9674E, mustard #E8B04B, sage #8DB38B, dusty blue #5C88B4, ink navy #24324A, off-white #FBF6EC\n- Accent for the key fact in each scene: tomato #E2403A\n\nUse 3–4 paper colours per scene; the accent appears once.\n\n**Material.**\n- Every shape is a sheet of paper with a slightly irregular cut edge, a faint fibre texture and a soft drop shadow (offset 4–8 px, blur 10–16 px) that grows when a piece lifts.\n- Layers stack visibly: background sheet, mid-ground shapes, foreground labels.\n- Labels are paper strips or tags with typed or hand-lettered text.\n- Lines are paper strips or string, never thin vector strokes.\n\n**Characters and objects.** Simple cut-paper figures (circle head, trapezoid body, strip limbs joined with paper fasteners) and objects reduced to 2–4 paper pieces each. Recognisable by silhouette.\n\n**Signature moves.**\n1. **Slide and settle.** Pieces slide in from off-frame along clean paths, land with a small paper flutter and a shadow that tightens on contact.\n2. **Fold reveal.** A sheet folds open (scaleX through 0 with a shading change) to reveal what's underneath or behind.\n3. **Flip card.** A card flips to show its other side: before/after, myth/fact, problem/solution.\n4. **Stacking charts.** Bar charts are stacked paper strips; pie charts are cut wedges sliding into a circle; timelines are a paper strip unrolling.\n5. **Pull-tab change.** A tab slides and the scene changes state (a level rises, a door opens, a value moves).\n6. **Paper camera.** The camera pans across a long tabletop or lifts a layer away to reveal the next scene underneath.\n\n**Infographic layer.** Numbered paper tags pinned with a small brad, arrows cut from paper, numbers on round paper stickers. Headlines are paper strips with bold lettering, top-left.\n\n**Type.** A sturdy rounded or editorial sans for headlines (e.g. \"DM Sans\" 700 or \"Fraunces\" 700); a typewriter or hand-lettered face for small tags (e.g. \"Special Elite\", \"Caveat\").\n\n**Images.** When images are uploaded, print them on paper: white cut border, slight rotation, shadow, optional tape corners.\n\n**Where it shines.** Everyday science, money basics, health habits, history overviews, step-by-step processes, comparisons.\n\n**Sound.**\n- **Music:** warm, playful acoustic-style bed: plucked marimba or kalimba patterns, soft upright-bass pulse, light hand percussion.\n- **Sound effects:** paper slides, soft flutters, card flips, small taps when pieces land, gentle scissor snips on reveals.\n\n**9:16 notes.** Stack scenes vertically like a column of paper cards; bigger pieces, fewer per scene; headline strip at the top below the safe area.\n\n**Avoid.** Perfect vector edges, gradients, glossy highlights, thin strokes, dense text on paper, and pieces moving with no shadow change.\n\n**Tech notes.** Canvas 2D. Pre-generate each paper shape's irregular edge from a seeded noise function, and cache its texture in an offscreen canvas. Drive the shadow offset and blur from each piece's lift height."}, {"key": "ink", "name": "Stickman (Ink)", "tag": "Ink stick figures act it out on paper.", "cat": "EXPLAINER · IDEAS & HABITS", "looks": "Hand-inked stick figures act out the idea on warm paper with spot colour, hand-drawn charts and highlighter swipes.", "best": "Psychology and habits, money and work, decisions, cause and effect, stories with one character.", "note": "Good to know: keeps text minimal; labels are 1–4 words from your script.", "images": "Optional: your own images, used as assets in the style.", "module": "**Identity.** Hand-inked stick figures act out the idea on warm paper, like a skilled illustrator's sketchbook brought to life: minimal, expressive and clear. It is not clip-art stickmen, a children's drawing or a meme comic.\n\n**Palette (paper and ink).**\n- Paper #F4EFE4; ink black #1E1E1E; soft graphite #6B6B6B\n- Spot colours for what matters, at most two per scene: red #C8452E, blue #2F5D8A, yellow wash #F2C94C (used as a highlighter behind a word or object)\n\n**Line and paper.**\n- Slightly tapered ink strokes with gentle pressure variation, always drawn on with a reveal (never popping in).\n- A fine, stable paper grain; no vignettes or gradients.\n- Shading, when needed, is light hatching, never fills.\n\n**Characters.**\n- Head: a slightly imperfect circle, two dot eyes, one mouth line.\n- Body: single strokes with bends at elbows and knees.\n- Hands: tiny finger strokes or none; never mitten hands.\n- When several people appear, tell them apart with one accessory each (hat, tie, bag, scarf in a spot colour).\n- Poses must read in silhouette: pointing, carrying, thinking, slumping, celebrating, running.\n\n**Signature moves.**\n1. **Draw-on.** Characters, props and arrows ink themselves stroke by stroke, then act.\n2. **Pose-to-pose acting.** Clear key poses with eased joint angles, a little anticipation before big actions and follow-through after.\n3. **Walk into the next idea.** A character walks or runs across the page, and the page scrolls with them into the next scene.\n4. **Thought and speech bubbles** that hold a tiny diagram, not long text.\n5. **Props that become diagrams.** A coin stack turns into a bar chart; a road turns into a timeline.\n6. **Highlighter swipe.** A yellow wash sweeps behind the key word or object.\n\n**Infographic layer.** Hand-drawn arrows, circled numbers, small ink charts with hand-lettered labels, underlines and brackets. The headline is hand-lettered at the top-left with an ink underline.\n\n**Type.** A neat handwriting font for labels and headlines (e.g. \"Caveat\" 700, \"Patrick Hand\"). Keep labels to 1–4 words.\n\n**Where it shines.** Psychology and habits, money and work, everyday decisions, stories with a person at the centre, cause and effect.\n\n**Sound.**\n- **Music:** light and curious: pizzicato strings or soft piano motifs over a brushed rhythm.\n- **Sound effects:** pen scratches while drawing, paper rustles on page scrolls, soft pops for bubbles, tiny boings for surprises (rarely).\n\n**9:16 notes.** One character big in the middle third; diagrams above them; page scrolls vertically between scenes.\n\n**Avoid.** Thick cartoon outlines, filled bodies, glove hands, cluttered pages, many characters at once, and text-heavy bubbles.\n\n**Tech notes.** Canvas 2D. Build the figure as a small skeleton (forward kinematics) and draw limbs as tapered strokes. Reveal strokes by arc length. Store poses as joint-angle sets and ease between them."}]}</script>
+<script>
+{
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const TAU=Math.PI*2, W=1280, H=720;
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+const eo=t=>{t=clamp(t);return 1-Math.pow(1-t,3);};
+const pr=(t,a,b)=>clamp((t-a)/(b-a));
+const back=t=>{t=clamp(t);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function T(c,s,x,y,font,col,al='left',base='alphabetic'){c.font=font;c.fillStyle=col;c.textAlign=al;c.textBaseline=base;c.fillText(s,x,y);}
+function sh(c,fn,b=16,oy=8,col='rgba(0,0,0,.35)'){c.save();c.shadowColor=col;c.shadowBlur=b;c.shadowOffsetY=oy;fn();c.restore();}
+function poly(c,pts,f){ // partial polyline by length
+  if(f<=0)return; let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d;}
+  let tg=L*clamp(f);c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++){if(tg>=seg[i-1]){c.lineTo(pts[i][0],pts[i][1]);tg-=seg[i-1];}else{const u=tg/seg[i-1];c.lineTo(lerp(pts[i-1][0],pts[i][0],u),lerp(pts[i-1][1],pts[i][1],u));break;}}c.stroke();}
+function ptOn(pts,f){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);L+=d;}let tg=L*clamp(f);for(let i=1;i<pts.length;i++){if(tg<=seg[i-1]){const u=tg/seg[i-1];return[lerp(pts[i-1][0],pts[i][0],u),lerp(pts[i-1][1],pts[i][1],u)];}tg-=seg[i-1];}return pts[pts.length-1];}
+function bez(p0,p1,p2,p3,n=40){const o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]);}return o;}
+const OUT=t=>1-ease(pr(t,5.45,5.95)); // everything eases out before the loop restarts
+
+/* ---------- 1 ISOMETRIC LINE ART ---------- */
+function sIso(c,t){
+  c.fillStyle='#0C1726';c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(168,184,198,.08)';c.lineWidth=1;for(let k=-20;k<=20;k++){c.beginPath();c.moveTo(640+k*60*0.866-1000*0.866,380+k*30+500);c.lineTo(640+k*60*0.866+1000*0.866,380+k*30-500);c.stroke();c.beginPath();c.moveTo(640+k*60*0.866-1000*0.866,380-k*30-500);c.lineTo(640+k*60*0.866+1000*0.866,380-k*30+500);c.stroke();}
+  const s=2.2, P=(x,y,z)=>[600+(x-y)*0.866*s,420+(x+y)*0.5*s-z*s], o=OUT(t);
+  c.globalAlpha=o;
+  const X=110,Y=70,Z=80;
+  const faces=[[[0,0,Z],[X,0,Z],[X,Y,Z],[0,Y,Z],'#1D2E44'],[[X,0,0],[X,Y,0],[X,Y,Z],[X,0,Z],'#16263B'],[[0,Y,0],[X,Y,0],[X,Y,Z],[0,Y,Z],'#111F31']];
+  const fA=eo(pr(t,1.0,1.8));
+  for(const f of faces){c.globalAlpha=o*fA;c.fillStyle=f[4];c.beginPath();f.slice(0,4).forEach((p,i)=>{const q=P(...p);i?c.lineTo(...q):c.moveTo(...q);});c.closePath();c.fill();}
+  c.globalAlpha=o;c.strokeStyle='#F6F5EF';c.lineWidth=2.6;c.lineJoin='round';c.lineCap='round';
+  const sil=[[0,0,Z],[X,0,Z],[X,0,0],[X,Y,0],[0,Y,0],[0,Y,Z],[0,0,Z]].map(p=>P(...p));poly(c,sil,ease(pr(t,0,1.1)));
+  c.lineWidth=1.5;c.strokeStyle='#C7D3DD';
+  for(const [a,b] of [[[X,Y,Z],[X,0,Z]],[[X,Y,Z],[0,Y,Z]],[[X,Y,Z],[X,Y,0]]]) poly(c,[P(...a),P(...b)],ease(pr(t,0.6,1.3)));
+  // gear on front (+y) face rotating
+  const gA=eo(pr(t,1.3,1.9)), rot=t*1.6, gx=55,gz=40,R=26,N=14;
+  c.globalAlpha=o*gA;const tooth=[];for(let k=0;k<N;k++){for(const [r,d] of [[R-3,-.5],[R-3,-.25],[R+3,-.15],[R+3,.15],[R-3,.25]]){const th=rot+(k+d*1)*TAU/N;tooth.push(P(gx+r*Math.cos(th),Y+0.5,gz+r*Math.sin(th)));}}
+  c.fillStyle='#1D2E44';c.beginPath();tooth.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill();c.strokeStyle='#38D8D2';c.lineWidth=2;c.stroke();
+  const hub=[];for(let k=0;k<=24;k++){const th=k/24*TAU;hub.push(P(gx+8*Math.cos(th),Y+0.6,gz+8*Math.sin(th)));}c.strokeStyle='#F6F5EF';c.lineWidth=1.5;c.beginPath();hub.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();
+  c.strokeStyle='#38D8D2';c.lineWidth=2.5;c.beginPath();c.moveTo(...P(gx,Y+0.6,gz));c.lineTo(...P(gx+20*Math.cos(rot),Y+0.6,gz+20*Math.sin(rot)));c.stroke();
+  // pipe + flow
+  const pipe=[P(X,35,30),P(X+60,35,30),P(X+60,35,-10),P(X+130,35,-10)];c.globalAlpha=o;c.strokeStyle='#A8B8C6';c.lineWidth=9;poly(c,pipe,ease(pr(t,1.6,2.4)));c.strokeStyle='#16263B';c.lineWidth=5;poly(c,pipe,ease(pr(t,1.6,2.4)));
+  if(t>2.4){for(let k=0;k<5;k++){const q=ptOn(pipe,((t-2.4)*0.45+k/5)%1);c.fillStyle='#38D8D2';c.beginPath();c.arc(q[0],q[1],5,0,TAU);c.fill();}}
+  // callouts
+  const cl=(p,dx,dy,s2,a)=>{if(a<=0)return;c.globalAlpha=o*a;c.strokeStyle='#38D8D2';c.lineWidth=1.4;c.beginPath();c.arc(p[0],p[1],5,0,TAU);c.stroke();c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(p[0]+dx,p[1]+dy);c.stroke();c.font='600 20px Archivo';const w=c.measureText(s2).width+28;c.fillStyle='rgba(9,18,30,.9)';rr(c,p[0]+dx-(dx<0?w:0),p[1]+dy-18,w,36,18);c.fill();c.strokeStyle='rgba(56,216,210,.6)';c.stroke();T(c,s2,p[0]+dx-(dx<0?w:0)+14,p[1]+dy+7,'600 20px Archivo','#F6F5EF');};
+  cl(P(gx,Y,gz+26),-150,-60,'Drive gear',eo(pr(t,2.2,2.6)));cl(P(X+130,35,-10),40,60,'Output',eo(pr(t,2.8,3.2)));
+  c.globalAlpha=o;T(c,'HOW IT WORKS',70,90,'700 18px "JetBrains Mono"','#38D8D2');T(c,'Inside a gearbox',70,140,'700 46px Archivo','#F6F5EF');
+  c.globalAlpha=1;
+}
+
+/* ---------- 2 CASE FILE NOIR ---------- */
+function sNoir(c,t){
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d1610');g.addColorStop(1,'#0d0a07');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='#2b1d12';c.fillRect(100,60,1080,560);c.fillStyle='#7a5a3a';c.fillRect(118,78,1044,524);
+  const r=rng(3);for(let i=0;i<1400;i++){c.fillStyle=`rgba(${r()<.5?40:150},${r()<.5?25:110},${r()<.5?10:70},${.25+r()*.3})`;c.fillRect(118+r()*1044,78+r()*524,2,2);}
+  const o=OUT(t);
+  const pols=[[230,150,-5,'the email','env',0.2],[520,130,3,'fake login','lap',0.7],[810,160,-3,'"your bank"','bank',1.2],[640,370,4,'the payout','cash',1.7]];
+  const pins=[];
+  for(const [x,y,rot,cap,ic,at] of pols){const a=eo(pr(t,at,at+0.4))*o;pins.push([x+105,y+10,a]);if(a<=0)continue;c.save();c.globalAlpha=a;c.translate(x+105,y+120-30*(1-a));c.rotate(rot*Math.PI/180);
+    sh(c,()=>{c.fillStyle='#eee7d8';c.fillRect(-105,-120,210,240);},14,8);c.fillStyle='#1f262c';c.fillRect(-92,-107,184,160);c.strokeStyle='#b9c2c8';c.lineWidth=3;c.lineJoin='round';
+    if(ic==='env'){c.strokeRect(-55,-65,110,72);c.beginPath();c.moveTo(-55,-65);c.lineTo(0,-20);c.lineTo(55,-65);c.stroke();}
+    if(ic==='lap'){c.strokeRect(-55,-80,110,68);c.beginPath();c.moveTo(-72,-4);c.lineTo(72,-4);c.lineTo(62,-12);c.lineTo(-62,-12);c.closePath();c.stroke();c.fillStyle='#b9c2c8';c.fillRect(-38,-58,76,8);c.fillRect(-38,-42,76,8);}
+    if(ic==='bank'){c.beginPath();c.moveTo(-60,-60);c.lineTo(0,-90);c.lineTo(60,-60);c.closePath();c.stroke();for(let k=-2;k<=2;k++){c.beginPath();c.moveTo(k*24,-52);c.lineTo(k*24,-8);c.stroke();}c.beginPath();c.moveTo(-66,0);c.lineTo(66,0);c.stroke();}
+    if(ic==='cash'){for(let k=0;k<3;k++)c.strokeRect(-56+k*8,-70+k*14,96,48);}
+    T(c,cap,0,95,'700 30px Caveat','#2a2622','center');c.restore();}
+  c.strokeStyle='#b3261e';c.lineWidth=3;
+  [[0,1,1.0],[1,2,1.5],[1,3,2.0],[0,3,2.4]].forEach(([a,b,at])=>{const [x1,y1]=pins[a],[x2,y2]=pins[b];const pts=[];for(let k=0;k<=20;k++){const u=k/20;pts.push([lerp(x1,x2,u),lerp(y1,y2,u)+Math.sin(u*Math.PI)*40]);}c.globalAlpha=o;poly(c,pts,ease(pr(t,at,at+0.5)));});
+  for(const [x,y,a] of pins){if(a<=0)continue;c.globalAlpha=a;c.fillStyle='#d23a2e';c.beginPath();c.arc(x,y,9,0,TAU);c.fill();}
+  c.globalAlpha=o*eo(pr(t,2.6,3.0));c.save();c.translate(870,430);c.rotate(-0.06);sh(c,()=>{c.fillStyle='#e9e2cf';c.fillRect(0,0,260,150);},12,6);
+  T(c,'CASE 0427 — PHISHING',16,32,'20px "Special Elite"','#2b2520');
+  ['Sender poses as ','Link leads to ','Victim enters '].forEach((s2,i)=>{T(c,s2,16,66+i*28,'17px "Special Elite"','#2b2520');const peel=i===1?eo(pr(t,3.6,4.1)):0;c.fillStyle='#111';const w0=[90,120,70][i];c.fillRect(16+c.measureText(s2).width+w0*peel,52+i*28,w0*(1-peel),18);if(i===1&&peel>0)T(c,'a fake page',16+c.measureText(s2).width,66+i*28,'17px "Special Elite"','#b3261e');});
+  c.restore();c.globalAlpha=1;
+  const lx=640+Math.sin(t*0.9)*360, ly=330+Math.cos(t*0.7)*120;
+  const v=c.createRadialGradient(lx,ly,110,lx,ly,640);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.5,'rgba(0,0,0,.45)');v.addColorStop(1,'rgba(0,0,0,.9)');c.fillStyle=v;c.fillRect(0,0,W,H);
+  const s3=c.createRadialGradient(lx,ly,0,lx,ly,300);s3.addColorStop(0,'rgba(255,236,190,.16)');s3.addColorStop(1,'rgba(255,236,190,0)');c.fillStyle=s3;c.fillRect(0,0,W,H);
+  T(c,'How a phishing scam works',60,690,'34px "Special Elite"','#efe6d2');
+}
+
+/* ---------- 3 PHONE SCREEN STORY ---------- */
+function sPhone(c,t){
+  const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#231a45');g.addColorStop(1,'#0d1024');c.fillStyle=g;c.fillRect(0,0,W,H);
+  T(c,'How a scam text',60,84,'700 40px Archivo','#fff');T(c,'tricks you',60,130,'700 40px Archivo','#fff');
+  const o=OUT(t), px=480,py=60,pw=320,ph=620; c.globalAlpha=o;
+  sh(c,()=>{c.fillStyle='#0b0b10';rr(c,px,py,pw,ph,46);c.fill();},40,20,'rgba(0,0,0,.6)');
+  c.fillStyle='#F2F2F7';rr(c,px+12,py+12,pw-24,ph-24,36);c.fill();c.fillStyle='#0b0b10';rr(c,px+120,py+22,80,22,11);c.fill();
+  T(c,'2:14',px+40,py+40,'600 16px Archivo','#111');c.fillStyle='#fff';c.fillRect(px+12,py+60,pw-24,64);c.fillStyle='#c7c7cc';c.beginPath();c.arc(px+pw/2,py+84,16,0,TAU);c.fill();T(c,'Unknown sender',px+pw/2,py+116,'500 13px Archivo','#555','center');
+  const typing=pr(t,0.2,0.9)>0&&t<0.9;
+  if(typing){c.fillStyle='#E5E5EA';rr(c,px+28,py+150,70,40,18);c.fill();for(let k=0;k<3;k++){c.fillStyle=`rgba(80,80,90,${.4+.4*Math.sin(t*10+k)})`;c.beginPath();c.arc(px+48+k*15,py+170,5,0,TAU);c.fill();}}
+  const b1=back(pr(t,0.9,1.3));if(b1>0){c.save();c.translate(px+28,py+150);c.scale(b1,b1);c.fillStyle='#E5E5EA';rr(c,0,0,230,128,18);c.fill();['PARCEL HOLD: your package','could not be delivered.','Pay a small fee today','or it will be returned.'].forEach((s2,i)=>T(c,s2,16,30+i*24,'400 16px Archivo','#111'));c.restore();}
+  const b2=back(pr(t,1.5,1.9));if(b2>0){c.save();c.translate(px+28,py+290);c.scale(b2,b2);c.fillStyle='#E5E5EA';rr(c,0,0,230,48,18);c.fill();T(c,'parcel-help.top/pay',16,30,'500 16px Archivo','#1b6ef3');c.restore();}
+  c.globalAlpha=o*pr(t,1.9,2.2);T(c,'Today 2:14 AM',px+pw/2,py+372,'400 12px Archivo','#8e8e93','center');
+  c.globalAlpha=o;c.fillStyle='#fff';rr(c,px+24,py+ph-82,pw-48,44,22);c.fill();T(c,'Text message',px+44,py+ph-54,'400 15px Archivo','#aaa');
+  const nd=eo(pr(t,2.4,2.8));if(nd>0){const ny=py+410-80*(1-nd);c.globalAlpha=o*nd;sh(c,()=>{c.fillStyle='rgba(255,255,255,.96)';rr(c,px-30,ny,pw+60,78,18);c.fill();},24,10);c.fillStyle='#ff3b30';rr(c,px-12,ny+16,40,40,10);c.fill();T(c,'!',px+8,ny+45,'800 24px Archivo','#fff','center');T(c,'Account alert',px+42,ny+30,'700 15px Archivo','#111');T(c,'Verify your card now to avoid lock',px+42,ny+54,'400 14px Archivo','#333');}
+  const note=(x,y,s2,sub,tx,ty,al,at)=>{const a=eo(pr(t,at,at+0.4));if(a<=0)return;c.globalAlpha=o*a;c.strokeStyle='#FF5A5F';c.lineWidth=2.5;c.beginPath();c.arc(tx,ty,7,0,TAU);c.stroke();poly(c,[[tx+(al==='right'?-9:9),ty],[x,y-8]],a);T(c,s2,x+(al==='right'?-8:8),y,'700 22px Archivo','#FF7A7F',al);T(c,sub,x+(al==='right'?-8:8),y+26,'400 17px Archivo','#c9c5e0',al);};
+  note(400,250,'Urgency','"today" or else',px+40,py+228,'right',3.0);note(400,420,'Tiny fee','lowers your guard',px+34,py+206,'right',3.4);note(880,330,'Look-alike link','not the real courier',px+240,py+314,'left',3.8);note(880,510,'Sent at 2 AM','when you are least careful',px+pw-30,py+372,'left',4.2);
+  c.globalAlpha=1;
+}
+
+/* ---------- 4 HOLOGRAPHIC HUD ---------- */
+function sHud(c,t){
+  const g=c.createRadialGradient(640,380,40,640,380,800);g.addColorStop(0,'#0b2a44');g.addColorStop(1,'#020a14');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(79,243,255,.07)';c.lineWidth=1;for(let x=0;x<W;x+=40){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}for(let y=0;y<H;y+=40){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  const o=OUT(t), iso=(x,y,z)=>[640+(x-y)*0.866,400+(x+y)*0.5-z];
+  const glow=(fn,col='#4FF3FF',b=14)=>{c.save();c.shadowColor=col;c.shadowBlur=b;c.strokeStyle=col;fn();c.restore();};
+  const pl=(pts,fill)=>{c.beginPath();pts.forEach((p,i)=>{const q=iso(...p);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});c.closePath();if(fill){c.fillStyle=fill;c.fill();}c.stroke();};
+  const scanY=lerp(150,650,ease(pr(t,0.2,2.0)));
+  c.globalAlpha=o;
+  glow(()=>{c.lineWidth=1.5;c.setLineDash([10,8]);c.lineDashOffset=-t*40;c.beginPath();c.ellipse(640,400,330,190,0,0,TAU);c.stroke();c.setLineDash([]);c.lineWidth=1;c.beginPath();c.ellipse(640,400,380,220,t*0.3,0.3,2.6);c.stroke();},'#4FF3FF',8);
+  c.save();c.beginPath();c.rect(0,0,W,scanY);c.clip();
+  glow(()=>{c.lineWidth=2;pl([[-170,-170,0],[170,-170,0],[170,170,0],[-170,170,0]],'rgba(79,243,255,.06)');c.lineWidth=1.6;pl([[-130,-130,24],[130,-130,24],[130,130,24],[-130,130,24]],'rgba(79,243,255,.10)');
+    for(let i=0;i<8;i++)for(let j=0;j<8;j++){const x=-115+i*29,y=-115+j*29;c.lineWidth=1;const hot=((i*3+j*5+Math.floor(t*3))%7)===0&&t>2;c.strokeStyle=hot?'#B6FFFF':'#4FF3FF';pl([[x,y,24],[x+22,y,24],[x+22,y+22,24],[x,y+22,24]],hot?'rgba(182,255,255,.4)':'rgba(79,243,255,.12)');}
+    c.strokeStyle='#4FF3FF';c.lineWidth=1.5;for(let k=-150;k<=150;k+=20){for(const p of [[[k,170,0],[k,190,0]],[[170,k,0],[190,k,0]]]){const a=iso(...p[0]),b=iso(...p[1]);c.beginPath();c.moveTo(...a);c.lineTo(...b);c.stroke();}}});
+  c.restore();
+  if(t<2.2){const sg=c.createLinearGradient(0,scanY-30,0,scanY+30);sg.addColorStop(0,'rgba(79,243,255,0)');sg.addColorStop(.5,'rgba(79,243,255,.3)');sg.addColorStop(1,'rgba(79,243,255,0)');c.fillStyle=sg;c.fillRect(300,scanY-30,680,60);glow(()=>{c.lineWidth=1.5;c.beginPath();c.moveTo(300,scanY);c.lineTo(980,scanY);c.stroke();});}
+  const bk=back(pr(t,2.1,2.5));glow(()=>{c.lineWidth=3;const m=30*(1-clamp(bk));for(const [x,y,sx,sy2] of [[330-m,170-m,1,1],[950+m,170-m,-1,1],[330-m,630+m,1,-1],[950+m,630+m,-1,-1]]){c.beginPath();c.moveTo(x,y+30*sy2);c.lineTo(x,y);c.lineTo(x+30*sx,y);c.stroke();}});
+  const panel=(x,y,w,h,a)=>{if(a<=0)return;c.save();c.translate(x,y+h/2);c.scale(1,a);c.translate(-x,-(y+h/2));c.fillStyle='rgba(6,30,48,.8)';c.strokeStyle='rgba(79,243,255,.5)';c.lineWidth=1.2;c.beginPath();c.moveTo(x+14,y);c.lineTo(x+w,y);c.lineTo(x+w,y+h-14);c.lineTo(x+w-14,y+h);c.lineTo(x,y+h);c.lineTo(x,y+14);c.closePath();c.fill();c.stroke();c.restore();};
+  const p1=eo(pr(t,2.5,2.9));panel(60,200,250,210,p1);if(p1>0.9){T(c,'SCAN 03 · GPU',80,236,'500 16px "JetBrains Mono"','#4FF3FF');[['CORES',.9],['MEMORY',.6],['BANDWIDTH',.75]].forEach(([s2,v],i)=>{T(c,s2,80,276+i*44,'400 13px "JetBrains Mono"','#9fdcea');c.fillStyle='rgba(79,243,255,.15)';c.fillRect(80,284+i*44,210,8);c.fillStyle='#4FF3FF';c.fillRect(80,284+i*44,210*v*eo(pr(t,2.9+i*0.2,3.5+i*0.2)),8);});T(c,'relative · illustrative',80,396,'400 11px "JetBrains Mono"','#5f8fa0');}
+  const p2=eo(pr(t,3.3,3.7));panel(980,430,250,150,p2);if(p2>0.9){['THOUSANDS OF SMALL','CORES WORK','IN PARALLEL'].forEach((s2,i)=>T(c,s2,1000,470+i*24,'500 15px "JetBrains Mono"','#B6FFFF'));}
+  T(c,'INSIDE A GPU',70,92,'300 46px Archivo','#E6FDFF');c.fillStyle='#4FF3FF';c.fillRect(70,110,60,3);
+  c.globalAlpha=1;
+}
+
+/* ---------- 5 VOX-STYLE ---------- */
+function sVox(c,t){
+  c.fillStyle='#F2EFE8';c.fillRect(0,0,W,H);const v=c.createRadialGradient(640,360,300,640,360,900);v.addColorStop(0,'rgba(120,100,70,0)');v.addColorStop(1,'rgba(120,100,70,.18)');c.fillStyle=v;c.fillRect(0,0,W,H);
+  const o=OUT(t), z=1+0.04*ease(pr(t,0,5.4));c.save();c.translate(640,360);c.scale(z,z);c.translate(-640,-360);
+  // newspaper
+  const np=eo(pr(t,0.5,1.2));c.save();c.globalAlpha=o*np;c.translate(760+120*(1-np),120);c.rotate(0.02);
+  sh(c,()=>{c.fillStyle='#E7D9BB';c.beginPath();const r=rng(8);c.moveTo(0,0);for(let x=0;x<=420;x+=14)c.lineTo(x,(r()-0.5)*6);for(let y=0;y<=560;y+=14)c.lineTo(420+(r()-0.5)*6,y);for(let x=420;x>=0;x-=14)c.lineTo(x,560+(r()-0.5)*6);for(let y=560;y>=0;y-=14)c.lineTo((r()-0.5)*6,y);c.fill();},18,10,'rgba(60,40,10,.25)');
+  T(c,'The Daily Ledger',210,60,'700 40px "Playfair Display"','#2B241C','center');c.fillStyle='#2B241C';c.fillRect(20,76,380,2);c.fillRect(20,82,380,1);
+  const r2=rng(4);c.fillStyle='rgba(43,36,28,.55)';for(let col=0;col<2;col++)for(let k=0;k<17;k++){c.fillRect(24+col*196,130+k*24,170*(0.7+r2()*0.3),6);}
+  T(c,'NEWS',110,112,'700 22px "Playfair Display"','#2B241C','center');T(c,'PRICES',306,112,'700 22px "Playfair Display"','#2B241C','center');
+  c.restore();
+  // cut-out engraved figure
+  const fp=eo(pr(t,0.1,0.8));c.save();c.globalAlpha=o*fp;c.translate(330-160*(1-fp),110);c.rotate(-0.015);
+  const body=()=>{c.beginPath();c.ellipse(170,110,62,76,0,0,TAU);c.rect(146,160,48,90);c.moveTo(60,600);c.bezierCurveTo(50,330,90,240,170,230);c.bezierCurveTo(250,240,290,330,280,600);c.closePath();};
+  c.save();c.translate(0,0);c.lineJoin='round';c.strokeStyle='#fff';c.lineWidth=26;body();c.stroke();c.fillStyle='#fff';c.fill();c.restore();
+  sh(c,()=>{c.fillStyle='#fff';body();c.fill();},20,10,'rgba(60,40,10,.28)');
+  c.save();body();c.clip();c.fillStyle='#E9E1CF';c.fillRect(0,0,400,620);
+  c.strokeStyle='#2B241C';c.lineWidth=1.2;for(let d=-600;d<600;d+=6){c.beginPath();c.moveTo(d,0);c.lineTo(d+600,600);c.stroke();}c.lineWidth=0.8;for(let d=0;d<1200;d+=9){c.beginPath();c.moveTo(d,0);c.lineTo(d-600,600);c.stroke();}
+  c.fillStyle='#E9E1CF';c.beginPath();c.ellipse(165,118,46,58,0,0,TAU);c.fill();c.strokeStyle='#2B241C';c.lineWidth=0.9;for(let y=70;y<180;y+=5){c.beginPath();c.moveTo(130,y);c.lineTo(205,y+3);c.stroke();}
+  c.fillStyle='#2B241C';c.beginPath();c.ellipse(170,62,66,34,0,Math.PI,TAU);c.fill();c.fillStyle='#F2EDE2';c.beginPath();c.moveTo(150,232);c.lineTo(170,300);c.lineTo(190,232);c.closePath();c.fill();
+  c.restore();c.restore();
+  // label card
+  const lc=back(pr(t,1.6,2.1));if(lc>0){c.save();c.globalAlpha=o*clamp(lc);c.translate(985,215);c.rotate(-0.03);c.scale(lc,lc);sh(c,()=>{c.fillStyle='#F5F1E6';c.fillRect(-170,-60,340,120);},16,8,'rgba(60,40,10,.3)');T(c,'ONE PENNY',0,18,'700 54px "Playfair Display"','#2B241C','center');c.restore();}
+  const ul=ease(pr(t,2.5,3.1));c.globalAlpha=o;c.strokeStyle='#B5462F';c.lineWidth=4;c.lineCap='round';poly(c,[[800,470],[1120,474]],ul);
+  c.restore();
+  c.globalAlpha=o*eo(pr(t,3.2,3.6));c.fillStyle='#F5F1E6';sh(c,()=>{c.fillRect(60,610,420,64);},10,5,'rgba(60,40,10,.25)');T(c,'Why news got cheap',82,652,'700 30px "Playfair Display"','#2B241C');
+  c.globalAlpha=1;
+}
+
+/* ---------- 6 CINEMATIC STICKMAN ---------- */
+function sCine(c,t){
+  c.fillStyle='#101C2E';c.fillRect(0,0,W,H);
+  c.fillStyle='#132236';c.fillRect(0,410,W,310);c.strokeStyle='rgba(120,150,190,.18)';c.lineWidth=2;c.beginPath();c.moveTo(0,410);c.lineTo(W,410);c.stroke();
+  for(let x=0;x<W;x+=64){c.strokeStyle='rgba(120,150,190,.07)';c.beginPath();c.moveTo(x,410);c.lineTo(x,720);c.stroke();}
+  const dawn=0.5+0.5*Math.sin(t*0.6);
+  // window
+  const wg=c.createLinearGradient(0,90,0,330);wg.addColorStop(0,'#2a5f86');wg.addColorStop(1,`rgba(255,${180+40*dawn|0},110,1)`);c.fillStyle=wg;c.fillRect(330,90,240,240);c.strokeStyle='#0B111B';c.lineWidth=12;c.strokeRect(330,90,240,240);c.beginPath();c.moveTo(450,90);c.lineTo(450,330);c.moveTo(330,210);c.lineTo(570,210);c.stroke();
+  const bl=c.createRadialGradient(450,250,10,450,250,260);bl.addColorStop(0,`rgba(255,210,140,${.25+.15*dawn})`);bl.addColorStop(1,'rgba(255,210,140,0)');c.fillStyle=bl;c.fillRect(150,0,600,600);
+  // door
+  c.fillStyle='#8A6A2C';c.fillRect(40,170,130,390);c.fillStyle='#F2B25C';c.beginPath();c.arc(150,370,6,0,TAU);c.fill();
+  // mirror
+  c.fillStyle='#2A3A50';c.fillRect(840,130,300,300);const mg=c.createLinearGradient(850,140,1130,420);mg.addColorStop(0,'#9cc2e6');mg.addColorStop(1,'#3e6f9a');c.fillStyle=mg;c.fillRect(856,146,268,268);c.fillStyle='#E9D27A';c.fillRect(880,100,220,10);
+  c.fillStyle='#22324A';c.fillRect(860,430,260,40);c.fillStyle='#0E1726';c.fillRect(880,470,220,160);
+  // dust
+  const r=rng(12);for(let k=0;k<40;k++){const x=(r()*W+t*12*(0.5+r()))%W,y=(r()*600+Math.sin(t+k)*10);c.fillStyle=`rgba(200,220,255,${.15+r()*.2})`;c.beginPath();c.arc(x,y,1.5+r()*1.5,0,TAU);c.fill();}
+  const o=OUT(t);
+  const person=(x,col,bob,mood,hold)=>{c.save();c.translate(x,560+bob);c.lineCap='round';
+    c.strokeStyle='#0B111B';c.lineWidth=12;c.beginPath();c.moveTo(-14,-10);c.lineTo(-16,90);c.moveTo(14,-10);c.lineTo(16,90);c.stroke();
+    c.strokeStyle='#4FD8F0';c.lineWidth=3;c.beginPath();c.moveTo(-22,-10);c.lineTo(-24,90);c.stroke();
+    c.fillStyle=col;rr(c,-30,-130,60,126,14);c.fill();c.strokeStyle='#4FD8F0';c.lineWidth=3;c.beginPath();c.moveTo(-30,-120);c.lineTo(-30,-10);c.stroke();
+    c.fillStyle='#0B111B';c.beginPath();c.arc(0,-168,36,0,TAU);c.fill();c.strokeStyle='#4FD8F0';c.lineWidth=3;c.beginPath();c.arc(0,-168,37,Math.PI*0.6,Math.PI*1.4);c.stroke();
+    c.fillStyle='#fff';c.beginPath();c.arc(-11,-170,4,0,TAU);c.arc(11,-170,4,0,TAU);c.fill();
+    c.strokeStyle='#fff';c.lineWidth=2.5;c.beginPath();if(mood>0)c.arc(0,-158,9,0.2*Math.PI,0.8*Math.PI);else{c.moveTo(-8,-152);c.quadraticCurveTo(0,-158,8,-152);}c.stroke();
+    if(hold){c.fillStyle='#C9CDD2';rr(c,10,-90,80,46,8);c.fill();c.fillStyle='#E7EAF0';c.beginPath();c.ellipse(50,-92,36,12,0,0,TAU);c.fill();}
+    c.restore();};
+  c.globalAlpha=o;person(470,'#8B6CF0',Math.sin(t*2)*2,1,true);person(820,'#E8603C',Math.sin(t*2+1)*2,-1,false);
+  const badge=(x,y,txt,col,at)=>{const b=back(pr(t,at,at+0.4));if(b<=0)return;c.save();c.translate(x,y);c.scale(b,b);c.fillStyle='rgba(8,14,24,.9)';rr(c,-70,-32,140,64,32);c.fill();c.strokeStyle=col;c.lineWidth=3;c.stroke();c.shadowColor=col;c.shadowBlur=12;T(c,txt,0,12,'800 34px Nunito','#fff','center');c.restore();};
+  const n1=Math.round(lerp(0,100,ease(pr(t,1.0,2.0)))), n2=Math.round(lerp(0,31,ease(pr(t,1.6,2.6))));
+  badge(470,300,n1+'%','#4FD8F0',0.9);badge(820,300,n2+'%','#F2B25C',1.5);
+  T(c,'Morning energy',70,90,'800 40px Nunito','#fff');T(c,'sample numbers',70,124,'400 18px Archivo','#8fa3bd');
+  c.globalAlpha=1;
+}
+
+/* ---------- 7 DOCUMENTARY COLLAGE ---------- */
+function sDoc(c,t){
+  c.fillStyle='#111317';c.fillRect(0,0,W,H);c.strokeStyle='rgba(255,255,255,.035)';for(let x=0;x<W;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}for(let y=0;y<H;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}
+  const o=OUT(t), z=1+0.06*ease(pr(t,0,5.4));c.save();c.translate(560,380);c.scale(z,z);c.translate(-560,-380);
+  const dp=eo(pr(t,0.1,0.7));c.save();c.globalAlpha=o*dp;c.translate(380-200*(1-dp),130);c.rotate(-0.04);sh(c,()=>{c.fillStyle='#fff';c.fillRect(-8,-8,436,516);c.fillStyle='#EDEAE2';c.fillRect(0,0,420,500);},20,10,'rgba(0,0,0,.5)');
+  T(c,'MEMO',30,52,'600 30px Oswald','#1b1b1b');c.fillStyle='#1b1b1b';c.fillRect(30,64,360,2);const r=rng(5);for(let k=0;k<14;k++){c.fillStyle='rgba(30,30,30,.45)';c.fillRect(30,96+k*26,360*(0.55+r()*0.45),8);}
+  c.fillStyle='rgba(30,30,30,.85)';c.fillRect(30,254,250,10);
+  c.strokeStyle='#E8402F';c.lineWidth=4;c.lineCap='round';const ell=[];for(let k=0;k<=60;k++){const a=-Math.PI/2+k/60*TAU*1.05;ell.push([155+150*Math.cos(a),259+26*Math.sin(a)]);}poly(c,ell,ease(pr(t,1.0,1.6)));
+  const hs=ease(pr(t,1.7,2.1));c.fillStyle='rgba(242,194,48,.45)';c.fillRect(30,300,330*hs,14);
+  c.restore();
+  const mp=eo(pr(t,1.9,2.4));c.save();c.globalAlpha=o*mp;c.translate(860+160*(1-mp),210);c.rotate(0.05);sh(c,()=>{c.fillStyle='#fff';c.fillRect(-8,-8,316,236);c.fillStyle='#1C2026';c.fillRect(0,0,300,220);},18,10,'rgba(0,0,0,.5)');
+  c.fillStyle='#3A3F47';c.beginPath();c.moveTo(20,40);c.bezierCurveTo(90,10,160,60,200,40);c.bezierCurveTo(260,20,290,90,270,150);c.bezierCurveTo(230,200,150,180,110,200);c.bezierCurveTo(60,210,10,140,20,40);c.fill();
+  const pin=back(pr(t,2.6,3.0));if(pin>0){c.fillStyle='#E8402F';c.beginPath();c.arc(170,100-20*(1-clamp(pin)),10,0,TAU);c.fill();c.strokeStyle='rgba(232,64,47,.6)';c.lineWidth=2;c.beginPath();c.arc(170,100,10+18*pr(t,3.0,3.6),0,TAU);c.stroke();}
+  c.restore();
+  c.globalAlpha=o;c.strokeStyle='#E8402F';c.lineWidth=2.5;poly(c,[[540,259+130],[700,330],[1030,310]],ease(pr(t,3.4,4.0)));
+  c.restore();
+  c.globalAlpha=o;T(c,'FOLLOW THE MONEY',70,96,'600 50px Oswald','#EDEAE2');T(c,'FILE 02 · MEMO + MAP',72,130,'500 16px "JetBrains Mono"','#E8402F');
+  c.globalAlpha=1;
+}
+
+/* ---------- 8 MAP JOURNEY ---------- */
+function sMap(c,t){
+  const z=1+0.35*ease(pr(t,0,3.0));c.fillStyle='#1E3A52';c.fillRect(0,0,W,H);
+  c.save();c.translate(700,380);c.scale(z,z);c.translate(-700,-380);
+  c.strokeStyle='rgba(255,255,255,.05)';for(let k=-10;k<30;k++){c.beginPath();c.moveTo(k*80,0);c.lineTo(k*80,H);c.stroke();}
+  const land=(pts)=>{c.fillStyle='#E7DCC3';c.strokeStyle='#CBBE9F';c.lineWidth=3;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i+=3)c.bezierCurveTo(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],pts[i+2][0],pts[i+2][1]);c.closePath();c.fill();c.stroke();};
+  land([[80,120],[200,60],[380,80],[460,170],[520,260],[480,380],[420,470],[300,520],[200,480],[120,400],[60,280],[60,200],[80,120]]);
+  land([[760,200],[880,130],[1060,150],[1150,230],[1220,320],[1200,450],[1120,540],[980,600],[860,560],[780,480],[730,360],[720,280],[760,200]]);
+  c.strokeStyle='#8C8576';c.lineWidth=1.5;c.setLineDash([6,6]);c.beginPath();c.moveTo(250,90);c.bezierCurveTo(280,250,240,360,330,500);c.stroke();c.beginPath();c.moveTo(900,140);c.bezierCurveTo(950,300,880,420,1000,590);c.stroke();c.setLineDash([]);
+  const route=bez([430,330],[560,200],[640,520],[800,380],60), o=OUT(t);
+  c.globalAlpha=o;c.strokeStyle='#E4573D';c.lineWidth=5;c.setLineDash([14,10]);poly(c,route,ease(pr(t,1.0,3.0)));c.setLineDash([]);
+  const hd=ptOn(route,ease(pr(t,1.0,3.0)));if(t>1&&t<5.5){c.fillStyle='#fff';c.beginPath();c.arc(hd[0],hd[1],8,0,TAU);c.fill();c.strokeStyle='#E4573D';c.lineWidth=3;c.stroke();}
+  const pin=(x,y,at,lab)=>{const b=back(pr(t,at,at+0.4));if(b<=0)return;const yy=y-30*(1-clamp(b));c.fillStyle='#E4573D';c.beginPath();c.arc(x,yy-26,14,0,TAU);c.fill();c.beginPath();c.moveTo(x-10,yy-18);c.lineTo(x,yy);c.lineTo(x+10,yy-18);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x,yy-26,5,0,TAU);c.fill();
+    const rp=pr(t,at+0.3,at+1.2);if(rp>0&&rp<1){c.strokeStyle=`rgba(228,87,61,${1-rp})`;c.lineWidth=2;c.beginPath();c.ellipse(x,y,10+30*rp,5+12*rp,0,0,TAU);c.stroke();}
+    c.font='600 20px Archivo';const w=c.measureText(lab).width+24;c.fillStyle='rgba(31,42,51,.9)';rr(c,x+16,yy-58,w,34,8);c.fill();T(c,lab,x+28,yy-35,'600 20px Archivo','#F4F1EA');};
+  pin(430,330,0.6,'Port A');pin(800,380,3.0,'Port B');
+  c.restore();
+  c.globalAlpha=o;c.fillStyle='rgba(15,28,42,.75)';rr(c,50,50,470,110,12);c.fill();T(c,'Where the route narrows',74,104,'700 34px "Playfair Display"','#F4F1EA');T(c,'sample route · not to scale',76,138,'500 15px "JetBrains Mono"','#cbbe9f');
+  c.globalAlpha=1;
+}
+
+/* ---------- 9 PAPER CUT-OUT ---------- */
+function paperShape(c,x,y,w,h,col,seed,lift=0){const r=rng(seed);const pts=[];const st=16;for(let i=0;i<=w;i+=st)pts.push([x+i,y+(r()-0.5)*3]);for(let j=0;j<=h;j+=st)pts.push([x+w+(r()-0.5)*3,y+j]);for(let i=w;i>=0;i-=st)pts.push([x+i,y+h+(r()-0.5)*3]);for(let j=h;j>=0;j-=st)pts.push([x+(r()-0.5)*3,y+j]);
+  c.save();c.shadowColor='rgba(60,40,20,.28)';c.shadowBlur=10+lift*14;c.shadowOffsetY=4+lift*10;c.fillStyle=col;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fill();c.restore();}
+function sPaper(c,t){
+  c.fillStyle='#E9DCC4';c.fillRect(0,0,W,H);const r=rng(2);for(let i=0;i<2500;i++){c.fillStyle=`rgba(120,90,50,${r()*.06})`;c.fillRect(r()*W,r()*H,2,1);}
+  const o=OUT(t);c.globalAlpha=o;
+  const hs=eo(pr(t,0,0.6));paperShape(c,70-500*(1-hs),60,560,84,'#24324A',5);c.globalAlpha=o*hs;T(c,'WHERE A PAYCHECK GOES',94-500*(1-hs),116,'800 34px Archivo','#FBF6EC');c.globalAlpha=o;
+  paperShape(c,170,560,940,26,'#8DB38B',9);
+  const bars=[[260,'#D9674E','Rent',300,0.7],[500,'#E8B04B','Food',200,1.1],[740,'#5C88B4','Bills',150,1.5],[980,'#8DB38B','Savings',110,1.9]];
+  for(const [x,col,lab,h,at] of bars){const p=back(pr(t,at,at+0.5));if(p<=0)continue;const hh=h*clamp(p,0,1.2);const lift=1-clamp(p);paperShape(c,x-60,560-hh,120,hh,col,x,lift);
+    const tg=eo(pr(t,at+0.5,at+0.8));if(tg>0){c.save();c.translate(x,600);c.scale(1,tg);paperShape(c,-62,-2,124,40,'#FBF6EC',x+1);T(c,lab,0,26,'700 26px Caveat','#24324A','center');c.restore();}}
+  const fl=pr(t,2.8,3.4);if(fl>0){c.save();c.translate(1120,230);c.scale(Math.abs(Math.cos(fl*Math.PI)),1);paperShape(c,-80,-70,160,140,fl<0.5?'#D9674E':'#FBF6EC',77,0.4);if(fl>=0.5){T(c,'sample',0,-6,'700 30px Caveat','#24324A','center');T(c,'split',0,30,'700 30px Caveat','#24324A','center');}c.restore();}
+  c.globalAlpha=1;
+}
+
+/* ---------- 10 STICKMAN (INK) ---------- */
+function sInk(c,t){
+  c.fillStyle='#F4EFE4';c.fillRect(0,0,W,H);const r=rng(6);for(let i=0;i<1600;i++){c.fillStyle=`rgba(90,70,40,${r()*.05})`;c.fillRect(r()*W,r()*H,2,2);}
+  const o=OUT(t);c.globalAlpha=o;c.strokeStyle='#1E1E1E';c.lineCap='round';c.lineJoin='round';
+  const d=pr(t,0,1.4), seg=(a,b,s,e,w=5)=>{c.lineWidth=w;poly(c,[a,b],ease(pr(d,s,e)));};
+  c.lineWidth=5;c.beginPath();const head=[];for(let k=0;k<=40;k++){const a=k/40*TAU*1.02;head.push([300+44*Math.cos(a)+(k%7?0:1.5),250+46*Math.sin(a)]);}poly(c,head,ease(pr(d,0,0.3)));
+  const pointing=ease(pr(t,1.4,1.9));
+  seg([300,296],[305,430],0.25,0.5);seg([305,430],[270,560],0.45,0.65);seg([305,430],[345,560],0.5,0.7);seg([302,330],[250,410],0.6,0.8);
+  const hx=lerp(360,420,pointing),hy=lerp(400,300,pointing);seg([302,330],[hx,hy],0.65,0.85);
+  if(d>0.9){c.fillStyle='#1E1E1E';c.beginPath();c.arc(286,246,4,0,TAU);c.arc(314,246,4,0,TAU);c.fill();c.lineWidth=3;c.beginPath();c.arc(300,262,12,0.15*Math.PI,0.85*Math.PI);c.stroke();}
+  // chart
+  c.lineWidth=4;poly(c,[[480,560],[1140,560]],ease(pr(t,1.4,1.8)));poly(c,[[480,560],[480,180]],ease(pr(t,1.4,1.8)));
+  const curve=[];for(let k=0;k<=40;k++){const u=k/40;curve.push([480+u*640,550-Math.pow(u,2.2)*340]);}
+  c.strokeStyle='#2F5D8A';c.lineWidth=6;poly(c,curve,ease(pr(t,1.8,3.0)));
+  const hl=ease(pr(t,3.2,3.7));c.fillStyle='rgba(242,201,76,.55)';c.fillRect(870,150,260*hl,52);
+  c.globalAlpha=o*pr(t,3.3,3.7);T(c,'small wins add up',880,190,'700 40px Caveat','#1E1E1E');
+  c.globalAlpha=o;T(c,'Why habits compound',70,96,'700 52px Caveat','#1E1E1E');c.strokeStyle='#C8452E';c.lineWidth=4;poly(c,[[70,112],[440,108]],ease(pr(t,0.4,1.0)));
+  c.globalAlpha=1;
+}
+
+const DRAW={iso:sIso,noir:sNoir,phone:sPhone,hud:sHud,vox:sVox,cine:sCine,doc:sDoc,map:sMap,paper:sPaper,ink:sInk};
+const STYLES=DATA.styles;
+const L=6;
+
+/* ---------- cards ---------- */
+const grid=document.getElementById('grid');
+grid.innerHTML=STYLES.map((s,i)=>`<article class="tag"><div class="body">
+  <canvas width="640" height="360" data-i="${i}" role="img" aria-label="Animated sample of ${s.name}"></canvas>
+  <span class="tape name">${s.name}</span>
+  <p>${s.tag}</p>
+  <span class="meta mono">${s.cat}</span>
+  <button class="go" type="button" data-open="${i}">GET PROMPT →</button></div></article>`).join('');
+const cards=[...grid.querySelectorAll('canvas')];
+const visible=new Set();
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?visible.add(e.target):visible.delete(e.target);}),{rootMargin:'100px'}):null;
+cards.forEach(cv=>{io?io.observe(cv):visible.add(cv);});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawTo(cv,key,t){const c=cv.getContext('2d');c.setTransform(cv.width/W,0,0,cv.height/H,0,0);c.globalAlpha=1;c.lineCap='butt';c.setLineDash([]);DRAW[key](c,t);}
+cards.forEach((cv,i)=>drawTo(cv,STYLES[i].key,4.5));
+
+/* ---------- drawer ---------- */
+const bd=document.getElementById('bd'), dCanvas=document.getElementById('dCanvas');
+let cur=-1, paused=false, pauseT=0, lastFocus=null;
+const state={format:'16:9',captions:'Off',music:true,sfx:true,storyboard:false,srt:false,images:false,brandOn:false,brandName:'',logo:false,script:''};
+try{const sv=JSON.parse(localStorage.getItem('garageOrder')||'null');if(sv)Object.assign(state,sv,{script:''});}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{const s2={...state};delete s2.script;localStorage.setItem('garageOrder',JSON.stringify(s2));}catch(e){}}
+function syncForm(){
+  document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(state[g.dataset.k]===b.dataset.v))));
+  ['music','sfx','storyboard','srt','images','brandOn','logo'].forEach(k=>$(k).checked=!!state[k]);
+  $('brandName').value=state.brandName;$('script').value=state.script;$('brandBox').style.display=state.brandOn?'block':'none';
+  const chips=[state.format==='16:9'?'16:9 · 1920×1080':'9:16 · 1080×1920','Captions: '+state.captions,state.music?'Music':'No music',state.sfx?'SFX':'No SFX',state.storyboard?'Storyboard first':'Straight to video'];
+  if(state.srt)chips.push('+ SRT');if(state.images)chips.push('+ Images');if(state.brandOn)chips.push('Brand: '+(state.brandName||'unnamed'));chips.push(state.script.trim()?'Script included':'Script: paste in Claude');chips.push('MP4 + thumbnail');
+  $('chips').innerHTML=chips.map(s2=>`<span>${s2.replace(/</g,'&lt;')}</span>`).join('');
+  const extra=[];if(state.srt)extra.push('SRT');if(state.images)extra.push('images');if(state.brandOn&&state.logo)extra.push('logo');
+  $('attachMore').textContent=(extra.length?' (plus your '+extra.join(', ')+')':'')+(state.script.trim()?'':', and paste your script into section 16');
+  $('manual').classList.remove('show');save();
+}
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state[g.dataset.k]=b.dataset.v;syncForm();}));
+['music','sfx','storyboard','srt','images','brandOn','logo'].forEach(k=>$(k).addEventListener('change',e=>{state[k]=e.target.checked;syncForm();}));
+$('brandName').addEventListener('input',e=>{state.brandName=e.target.value;syncForm();});
+$('script').addEventListener('input',e=>{state.script=e.target.value;syncForm();});
+
+function openStyle(i,focus=true){
+  cur=(i+STYLES.length)%STYLES.length;const s=STYLES[cur];
+  $('dTitle').textContent=s.name;$('dSub').textContent=s.cat;$('dLooks').textContent=s.looks;$('dBest').textContent=s.best;$('dNote').textContent=s.note;
+  $('imgHint').textContent=s.images;$('woNo').textContent='WORK ORDER № '+String(cur+1).padStart(2,'0')+' · '+s.name.toUpperCase();
+  syncForm();if(!bd.classList.contains('open')){lastFocus=document.activeElement;bd.classList.add('open');bd.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+  paused=false;$('dPause').textContent='Pause';if(focus)$('dClose').focus();
+}
+function closeDrawer(){bd.classList.remove('open');bd.setAttribute('aria-hidden','true');document.body.style.overflow='';cur=-1;if(lastFocus)lastFocus.focus();}
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openStyle(+b.dataset.open);});
+$('dClose').onclick=closeDrawer;bd.addEventListener('click',e=>{if(e.target===bd)closeDrawer();});
+document.addEventListener('keydown',e=>{if(!bd.classList.contains('open'))return;if(e.key==='Escape')closeDrawer();if(e.key==='Tab'){const f=[...bd.querySelectorAll('button,input,textarea,a[href]')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
+$('prevS').onclick=()=>openStyle(cur-1,false);$('nextS').onclick=()=>openStyle(cur+1,false);
+$('dPause').onclick=()=>{paused=!paused;$('dPause').textContent=paused?'Play':'Pause';pauseT=(performance.now()/1000)%L;};
+
+/* ---------- prompt assembly ---------- */
+function buildPrompt(){
+  const s=STYLES[cur];
+  const fill={STYLE_NAME:s.name,FORMAT:state.format==='16:9'?'Horizontal 16:9 · 1920×1080':'Vertical 9:16 · 1080×1920',SRT:state.srt?'Attached':'None',
+    IMAGES:state.images?'Attached — use them':'None — draw everything in code',STORYBOARD:state.storyboard?'On':'Off',CAPTIONS:state.captions,MUSIC:state.music?'On':'Off',SFX:state.sfx?'On':'Off',
+    BRAND:state.brandOn?`Name: "${(state.brandName||'My channel').replace(/"/g,"'")}" · Logo: ${state.logo?'attached':'none'}`:'Off',
+    STYLE_MODULE:s.module,SCRIPT:state.script.trim()||'[Paste the exact script of your voiceover here, the words only, no scene notes.]'};
+  return DATA.core.replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>k in fill?fill[k]:m);
+}
+$('copyBtn').onclick=async()=>{const txt=buildPrompt();let ok=false;try{await navigator.clipboard.writeText(txt);ok=true;}catch(e){}
+  if(ok){const tt=$('toast');tt.style.display='block';clearTimeout(tt._h);tt._h=setTimeout(()=>tt.style.display='none',1800);$('manual').classList.remove('show');}
+  else{$('manualTa').value=txt;$('manual').classList.add('show');$('manualTa').focus();$('manualTa').select();}};
+
+/* ---------- animation loop ---------- */
+function frame(now){
+  const tt=(now/1000)%L;
+  if(!reduce){for(const cv of visible){drawTo(cv,STYLES[+cv.dataset.i].key,(tt+ +cv.dataset.i*0.37)%L);}}
+  if(cur>=0)drawTo(dCanvas,STYLES[cur].key,reduce?4.5:(paused?pauseT:tt));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>cards.forEach((cv,i)=>drawTo(cv,STYLES[i].key,4.5)));
+}
+</script>
+<script>
+/* ===== ADSTERRA SETUP =====
+   1. Get your approved site in Adsterra, then create ad units.
+   2. Paste each unit's FULL code snippet between the backticks below.
+   3. Leave a slot empty (``) and it stays hidden.
+   Banner slots (top/mid/bottom): paste the "Banner" code (atOptions + invoke.js) or a "Native Banner" code.
+   Global (social bar / popunder): paste the script-only code. */
+const ADS={
+  top:``,
+  mid:``,
+  bottom:``,
+  global:``
+};
+(function(){
+  const slotFrame=(el,html)=>{
+    const f=document.createElement('iframe');
+    f.setAttribute('scrolling','no');f.setAttribute('loading','lazy');f.title='Advertisement';
+    f.height=el.dataset.h||'250';
+    f.srcdoc='<!doctype html><html><body style="margin:0;display:flex;justify-content:center;background:transparent">'+html+'</body></html>';
+    el.appendChild(f);el.classList.add('on');
+  };
+  [['top','ad-top'],['mid','ad-mid'],['bottom','ad-bottom']].forEach(([k,id])=>{
+    const el=document.getElementById(id);
+    if(el&&ADS[k]&&ADS[k].trim())slotFrame(el,ADS[k]);
+  });
+  if(ADS.global&&ADS.global.trim()){
+    const tpl=document.createElement('template');tpl.innerHTML=ADS.global;
+    tpl.content.querySelectorAll('script').forEach(o=>{
+      const s=document.createElement('script');
+      [...o.attributes].forEach(a=>s.setAttribute(a.name,a.value));
+      s.text=o.text;document.body.appendChild(s);
+    });
+  }
+})();
+</script>
+</body>
+</html>
