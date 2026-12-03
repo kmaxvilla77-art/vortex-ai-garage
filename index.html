@@ -141,7 +141,7 @@ footer{padding:28px max(5vw,16px) 40px;border-top:1px solid var(--line);color:va
 <div class="ad-slot" id="ad-bottom" data-h="250"><small>ADVERTISEMENT</small></div>
 <footer>
   <span>Made by Vortex AI Garage · samples are drawn live in your browser; your video follows your own script.</span>
-  <span class="mono">v0.3</span>
+  <span class="mono"><a href="https://araplhn.org/4/0896a8fbb5f0877b8dbadc7230964e88" target="_blank" rel="sponsored noopener" style="color:var(--dim);text-decoration:none;margin-right:14px">Sponsored ↗</a>v0.3</span>
 </footer>
 
 <div class="backdrop" id="bd" aria-hidden="true">
@@ -549,11 +549,28 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>cards.forE
    Banner slots (top/mid/bottom): paste the "Banner" code (atOptions + invoke.js) or a "Native Banner" code.
    Global (social bar / popunder): paste the script-only code. */
 const ADS={
-  top:``,
-  mid:``,
-  bottom:``,
-  global:``
+  /* Top banner: desktop 728x90 and phone 320x50. Add each unit's invoke.js link in src (the line starting <script src=...invoke.js). */
+  banner728:{key:'b6937a8a7dba60f737a8297a4f67cbf7',src:'https://bauval.org/22/b6937a8a7dba60f737a8297a4f67cbf7'},
+  banner320:{key:'b6839381727ed3dfe5684504d846a0c9',src:'https://bauval.org/22/b6839381727ed3dfe5684504d846a0c9'},
+  mid:`<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d85e9f311daa2178434886a7c6606670"><\/script><div id="container-d85e9f311daa2178434886a7c6606670"></div>`,
+  bottom:`<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d85e9f311daa2178434886a7c6606670"><\/script><div id="container-d85e9f311daa2178434886a7c6606670"></div>`,
+  global:`<script data-cfasync="false" src="https://bauval.org/14/46dd85147e760c0d73fdba4915d36dda"><\/script>`
 };
+const topHtml=()=>{
+  const m=window.innerWidth<768,b=m?ADS.banner320:ADS.banner728;
+  if(!b.src)return '';
+  const w=m?320:728,h=m?50:90;
+  document.getElementById('ad-top').dataset.h=h;
+  return '<script>atOptions={\'key\':\''+b.key+'\',\'format\':\'iframe\',\'height\':'+h+',\'width\':'+w+',\'params\':{}};<\/script><script data-cfasync="false" src="'+b.src+'"><\/script>';
+};
+/* Popunder: loads once per visit, only after the visitor has spent 25s on the page */
+setTimeout(function(){
+  try{if(sessionStorage.getItem('vagPop'))return;sessionStorage.setItem('vagPop','1');}catch(e){}
+  const s=document.createElement('script');
+  s.setAttribute('data-cfasync','false');
+  s.src='https://abscloud.org/1/8afd4f5e6be3d4124b87abfae20541b9';
+  document.head.appendChild(s);
+},25000);
 (function(){
   const slotFrame=(el,html)=>{
     const f=document.createElement('iframe');
@@ -564,7 +581,8 @@ const ADS={
   };
   [['top','ad-top'],['mid','ad-mid'],['bottom','ad-bottom']].forEach(([k,id])=>{
     const el=document.getElementById(id);
-    if(el&&ADS[k]&&ADS[k].trim())slotFrame(el,ADS[k]);
+    const h=k==='top'?topHtml():ADS[k];
+    if(el&&h&&h.trim())slotFrame(el,h);
   });
   if(ADS.global&&ADS.global.trim()){
     const tpl=document.createElement('template');tpl.innerHTML=ADS.global;
